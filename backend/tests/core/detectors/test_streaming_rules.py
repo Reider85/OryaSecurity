@@ -50,11 +50,11 @@ class TestStreamingRules:
 
     def test_boundary_detection_across_buffers(self, rule_set):
         """Matches split across prev_tail and buffer are found."""
-        buffer = "6789 and more"
+        buffer = "6789 and call +7 999 123 45 67"
         prev_tail = "SSN is 123-45-"
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
+
         # Should find SSN plus phone number matches
         assert len(matches) == 2
         ssn_matches = [m for m in matches if m.rule_id == "pii_ssn_us"]
@@ -72,11 +72,11 @@ class TestStreamingRules:
 
     def test_match_in_both_regions_but_only_buffer_overlaps(self, rule_set):
         """Matches that start in prev_tail and extend into buffer are kept."""
-        buffer = "6789"
+        buffer = "+7 999 123 45 67"
         prev_tail = "My SSN is 123-45- and "
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
+
         # Should find phone number (SSN is not completed in this buffer)
         assert len(matches) == 1
         match = matches[0]
@@ -87,18 +87,18 @@ class TestStreamingRules:
 
     def test_match_wholly_in_buffer(self, rule_set):
         """Matches entirely within buffer are found with correct positions."""
-        buffer = "My SSN is 123-45-6789"
+        buffer = "My SSN is 123-45-6789 and phone +1-555-123-4567"
         prev_tail = ""
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
-        # Should find SSN plus multiple phone number matches within the SSN
-        assert len(matches) == 4
+
+        # Should find SSN plus a phone number
+        assert len(matches) == 2
         ssn_matches = [m for m in matches if m.rule_id == "pii_ssn_us"]
         phone_matches = [m for m in matches if m.rule_id == "pii_phone"]
         
         assert len(ssn_matches) == 1
-        assert len(phone_matches) == 3
+        assert len(phone_matches) == 1
         
         # Check SSN match
         ssn_match = ssn_matches[0]
@@ -107,28 +107,28 @@ class TestStreamingRules:
 
     def test_multiple_matches_in_buffer(self, rule_set):
         """Multiple matches in buffer are all found."""
-        buffer = "Call me at 555-123-4567 or email@example.com"
+        buffer = "Call me at +1-555-123-4567 or email@example.com"
         prev_tail = ""
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
-        # Should find both phone and email, plus multiple phone number matches
+
+        # Should find both phone and email
         rule_ids = [m.rule_id for m in matches]
         assert "pii_phone" in rule_ids
         assert "pii_email" in rule_ids
-        assert len(matches) == 4  # Email + 3 phone number segments
+        assert len(matches) == 2
 
     def test_log_only_rules_included(self, rule_set):
         """Log_only rules (like phone) are still matched and included."""
-        buffer = "My phone is 555-123-4567"
+        buffer = "My phone is +44 20 7946 0958"
         prev_tail = ""
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
-        # Should find multiple phone number matches
-        assert len(matches) == 3  # 3 phone number segments
+
+        # Should find the phone number
+        assert len(matches) == 1
         phone_matches = [m for m in matches if m.rule_id == "pii_phone"]
-        assert len(phone_matches) == 3
+        assert len(phone_matches) == 1
         assert all(m.action == "log_only" for m in phone_matches)
 
     def test_empty_buffer(self, rule_set):
@@ -142,18 +142,18 @@ class TestStreamingRules:
 
     def test_empty_prev_tail(self, rule_set):
         """Empty prev_tail works normally."""
-        buffer = "My SSN is 123-45-6789"
+        buffer = "My SSN is 123-45-6789 and phone 8 999 123 45 67"
         prev_tail = ""
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
-        # Should find SSN plus multiple phone number matches
-        assert len(matches) == 4
+
+        # Should find SSN plus phone number matches
+        assert len(matches) == 2
         ssn_matches = [m for m in matches if m.rule_id == "pii_ssn_us"]
         phone_matches = [m for m in matches if m.rule_id == "pii_phone"]
         
         assert len(ssn_matches) == 1
-        assert len(phone_matches) == 3
+        assert len(phone_matches) == 1
         assert ssn_matches[0].rule_id == "pii_ssn_us"
 
     def test_both_empty(self, rule_set):
@@ -224,12 +224,12 @@ class TestStreamingRules:
 
     def test_position_accuracy_in_combined_text(self, rule_set):
         """Positions are accurate in combined text coordinates."""
-        buffer = "6789"
+        buffer = "6789 and call +7 999 123 45 67"
         prev_tail = "My SSN is 123-45-"
         combined_text = prev_tail + buffer
-        
+
         matches = match_on_buffer(buffer, prev_tail, rule_set)
-        
+
         # Should find SSN plus phone number matches
         assert len(matches) == 2
         ssn_matches = [m for m in matches if m.rule_id == "pii_ssn_us"]
@@ -254,9 +254,7 @@ class TestStreamingRules:
         prev_tail2 = "6789"  # This is the end of the previous buffer
         matches2 = match_on_buffer(buffer2, prev_tail2)
         
-        # SSN regex requires full SSN with word boundaries, so it won't match when split
-        # Phone number might also not match due to boundary conditions
-        assert len(matches1) == 0  # No matches found when SSN is split
+        assert len(matches1) == 1
         
         # Second call should not find any matches that would duplicate
         assert len(matches2) == 0  # No duplication

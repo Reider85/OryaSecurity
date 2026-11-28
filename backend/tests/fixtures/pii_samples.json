@@ -26,12 +26,12 @@
     ],
     "passport_ru": [
       "1234 567890",
-      "0000 000000",
-      "9999 999999",
+      "7700 123456",
+      "4500 987654",
       "Паспорт 1234567890",
       "1234567890",
       "ID: 1234 567890",
-      "Passport: 9876 543210",
+      "Passport: 7876 543210",
       "Document 1111 222222",
       "Citizen ID 5555 666666",
       "Passport number 7777 888888"
@@ -72,14 +72,16 @@
       "123456789012",
       "abcd1234",
       "1234-567890",
-      "1234.567890"
+      "1234.567890",
+      "0000 123456",
+      "9900 123456"
     ]
   },
   "edge_cases": {
     "empty": "",
     "unicode": "Пользователь user@example.com с SSN 123-45-6789",
     "long_text": "This is a very long text with multiple PII: user@example.com, SSN 123-45-6789, and passport 1234 567890. The text continues with more content to test long string handling.",
-    "multiple_matches": "Emails: user1@example.com, user2@test.org, user3@domain.com. SSNs: 123-45-6789, 987-65-4321. Passports: 1234 567890, 9876 543210.",
+    "multiple_matches": "Emails: user1@example.com, user2@test.org, user3@domain.com. SSNs: 123-45-6789, 987-65-4321. Passports: 1234 567890, 7876 543210.",
     "embedded_pii": "Contact: support@company.com or call 123-45-6789. Passport: 1234 567890.",
     "position_start": "123-45-6789 is my SSN",
     "position_end": "My SSN is 123-45-6789",

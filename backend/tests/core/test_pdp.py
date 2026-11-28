@@ -223,7 +223,7 @@ class TestDecide:
     def test_integration_with_real_log_only_rules(self) -> None:
         """Test PDP with actual log_only rules from the rule system."""
         # Test with phone number (log_only rule)
-        matches, _ = scan_text("My phone is +1234567890")
+        matches, _ = scan_text("My phone is +7 999 123 45 67")
         log_only_matches = [m for m in matches if m.action == "log_only"]
         block_matches = [m for m in matches if m.action == "block"]
         
@@ -238,7 +238,7 @@ class TestDecide:
     def test_integration_mixed_real_rules_blocks(self) -> None:
         """Test PDP with mixed real rules (block + log_only)."""
         # Test with SSN (block) and phone (log_only)
-        matches, _ = scan_text("SSN: 123-45-6789 and phone: +1234567890")
+        matches, _ = scan_text("SSN: 123-45-6789 and phone: +7 999 123 45 67")
         
         # Should find both SSN and phone matches
         assert any(m.rule_id == "pii_ssn_us" for m in matches)

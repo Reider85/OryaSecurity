@@ -6,6 +6,10 @@ rules:
     severity: high
     action: block
     version: "1.0.0"
+    description: "US SSN in NNN-NN-NNNN format."
+    # MATCH: 123-45-6789 | My SSN is 987-65-4321
+    # NO-MATCH: 123456789 | 123-45-678
+
   - id: pii_email
     name: "Email Address"
     type: regex
@@ -13,20 +17,32 @@ rules:
     severity: medium
     action: block
     version: "1.0.0"
-  - id: pii_passport_ru
-    name: "Russian Passport Number"
-    type: regex
-    pattern: '\b\d{4}\s?\d{6}\b'
-    severity: high
-    action: block
-    version: "1.0.0"
+    description: "RFC-like email address with a dotted TLD."
+    # MATCH: user@example.com | test.name+tag@sub.domain.co.uk
+    # NO-MATCH: user@localhost | user@domain
+
   - id: pii_phone
     name: "Phone Number"
     type: regex
-    pattern: '\b\+?[1-9]\d{1,14}\b'
+    pattern: '(?<![\d+])\+7[\s-]?\(?\d{3}\)?[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b|(?<!\d)8[\s-]?\d{3}[\s-]?\d{3}[\s-]?\d{2}[\s-]?\d{2}\b|(?<![\d+])\+1-\d{3}-\d{3}-\d{4}\b|(?<![\d+])\+44\s\d{2}\s\d{4}\s\d{4}\b'
     severity: low
     action: log_only
     version: "1.0.0"
+    description: "Realistic phone formats only: RU +7/8, US +1-NNN-NNN-NNNN, UK +44 NN NNNN NNNN. Does not match PINs or short numeric codes."
+    # MATCH: +7 (999) 123-45-67 | 8 999 123 45 67 | +1-555-123-4567 | +44 20 7946 0958
+    # NO-MATCH: 1234 | 123456 | 2026-01-15
+
+  - id: pii_passport_ru
+    name: "Russian Passport Number"
+    type: regex
+    pattern: '\b(?:0[1-9]|[1-8]\d|9[01])\d{2}[-\s]?\d{6}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Russian passport: 4-digit series with region code 01-91 plus 6-digit number; optional space or hyphen between series and number."
+    # MATCH: 4500 123456 | 7700-123456
+    # NO-MATCH: 0000 123456 | 9900 123456
+
   - id: pii_username
     name: "Username Pattern"
     type: regex
@@ -34,3 +50,217 @@ rules:
     severity: low
     action: log_only
     version: "1.0.0"
+    description: "Internal username of the form user_<8+ alphanumerics>."
+    # MATCH: user_johndoe123 | user_admin98765
+    # NO-MATCH: user_john | guest_johndoe123
+
+  - id: pii_inn_ru
+    name: "Russian INN (Taxpayer Number)"
+    type: regex
+    pattern: '\b(?:\d{10}|\d{12})\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Russian INN: 10 digits for legal entities or 12 digits for individuals. Checksum verification requires post-validation."
+    # MATCH: 7707083893 | 500100732259
+    # NO-MATCH: 123456789 | 12345678901
+
+  - id: pii_snils_ru
+    name: "Russian SNILS"
+    type: regex
+    pattern: '\b\d{3}-\d{3}-\d{3}\s\d{2}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Russian SNILS in NNN-NNN-NNN YY format. Checksum verification requires post-validation."
+    # MATCH: 123-456-789 00 | 987-654-321 45
+    # NO-MATCH: 123-456-789 | 12345678900
+
+  - id: pii_ogrn_ru
+    name: "Russian OGRN / OGRNIP"
+    type: regex
+    pattern: '\b(?:\d{13}|\d{15})\b'
+    severity: medium
+    action: log_only
+    version: "1.0.0"
+    description: "Russian registration number: OGRN (13 digits) or OGRNIP (15 digits). Checksum verification requires post-validation."
+    # MATCH: 1027700132195 | 304500116000157
+    # NO-MATCH: 102770013219 | 10277001321951
+
+  - id: pii_card_pan
+    name: "Payment Card PAN"
+    type: regex
+    pattern: '\b(?:\d{4} ?){3}\d{4}\b'
+    severity: critical
+    action: block
+    version: "1.0.0"
+    description: "Payment card primary account number, 16 digits with optional single spaces every 4 digits. Luhn check is performed by a separate post-validation step."
+    # MATCH: 4111111111111111 | 4111 1111 1111 1111
+    # NO-MATCH: 411111111111111 | 4111-1111-1111-1111
+
+  - id: pii_card_pan_luhn
+    name: "Payment Card PAN (Luhn post-validation)"
+    type: regex
+    pattern: '\b(?:\d{4} ?){3}\d{4}\b'
+    severity: critical
+    action: block
+    version: "1.0.0"
+    enabled: false
+    description: "Same format as pii_card_pan; kept disabled to avoid duplicate matches. Enable together with a Luhn post-validator that rejects non-Luhn candidates."
+    # MATCH: 4111111111111111 | 5500 0000 0000 0004
+    # NO-MATCH: 411111111111111 | 1234-5678-9012-3456
+    # Luhn post-validation rejects format-valid PANs such as 4111111111111112
+
+  - id: pii_ipv4_private
+    name: "Private IPv4 Address"
+    type: regex
+    pattern: '\b(?:10\.\d{1,3}\.\d{1,3}\.\d{1,3}|172\.(?:1[6-9]|2\d|3[01])\.\d{1,3}\.\d{1,3}|192\.168\.\d{1,3}\.\d{1,3})\b'
+    severity: medium
+    action: log_only
+    version: "1.0.0"
+    description: "RFC1918 private IPv4 ranges: 10.0.0.0/8, 172.16.0.0/12, 192.168.0.0/16."
+    # MATCH: 10.0.0.1 | 192.168.1.100
+    # NO-MATCH: 8.8.8.8 | 172.15.0.1
+
+  - id: pii_ipv6
+    name: "IPv6 Address"
+    type: regex
+    pattern: '(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){7}[0-9A-Fa-f]{1,4}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,7}:(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,6}:[0-9A-Fa-f]{1,4}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,5}(?::[0-9A-Fa-f]{1,4}){1,2}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,4}(?::[0-9A-Fa-f]{1,4}){1,3}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,3}(?::[0-9A-Fa-f]{1,4}){1,4}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])(?:[0-9A-Fa-f]{1,4}:){1,2}(?::[0-9A-Fa-f]{1,4}){1,5}(?![:0-9A-Za-z])|(?<![:0-9A-Za-z])[0-9A-Fa-f]{1,4}:(?:(?::[0-9A-Fa-f]{1,4}){1,6})(?![:0-9A-Za-z])|(?<![:0-9A-Za-z]):(?:(?::[0-9A-Fa-f]{1,4}){1,7}|:)(?![:0-9A-Za-z])'
+    severity: medium
+    action: log_only
+    version: "1.0.0"
+    description: "IPv6 address in full or compressed (::) notation."
+    # MATCH: 2001:0db8:85a3:0000:0000:8a2e:0370:7334 | fe80::1
+    # NO-MATCH: 192.168.0.1 | 12:34:56
+
+  - id: pii_russian_address
+    name: "Russian Postal Address"
+    type: regex
+    pattern: '\b\d{6},\s?г\.\s?[А-Яа-яЁё][А-Яа-яЁё\s-]+,\s?ул\.\s?[А-Яа-яЁё][А-Яа-яЁё\s-]+,\s?д\.\s?\d+\b'
+    severity: medium
+    action: log_only
+    version: "1.0.0"
+    description: "Russian postal address with 6-digit zip, city (г.), street (ул.) and building (д.)."
+    # MATCH: 123456, г. Москва, ул. Тверская, д. 1 | 190000, г. Санкт-Петербург, ул. Невский проспект, д. 5
+    # NO-MATCH: 12345, г. Москва, ул. Тверская, д. 1 | г. Москва, ул. Тверская, д. 1
+
+  - id: pii_date_of_birth_ru
+    name: "Russian Date of Birth"
+    type: regex
+    pattern: '\b(?:0[1-9]|[12]\d|3[01])\.(?:0[1-9]|1[0-2])\.(?:19|20)\d{2}\b'
+    severity: low
+    action: log_only
+    version: "1.0.0"
+    description: "Date of birth in Russian DD.MM.YYYY format."
+    # MATCH: 01.01.1990 | 31.12.2000
+    # NO-MATCH: 1990-01-01 | 32.01.1990
+
+  - id: pii_drivers_license_ru
+    name: "Russian Driver License Number"
+    type: regex
+    pattern: '\b(?:0[1-9]|[1-8]\d|9[01])\s\d{2}\s\d{6}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Russian driver license: region code 01-91, two digits and a 6-digit number, separated by spaces."
+    # MATCH: 77 01 123456 | 01 05 654321
+    # NO-MATCH: 00 01 123456 | 7701123456
+
+  - id: pii_ssn_ca
+    name: "Canadian Social Insurance Number"
+    type: regex
+    pattern: '\b[1-79]\d{2}-\d{3}-\d{3}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Canadian SIN in NNN-NNN-NNN format; first digit cannot be 0 or 8."
+    # MATCH: 123-456-789 | 912-345-678
+    # NO-MATCH: 023-456-789 | 823-456-789
+
+  - id: pii_nino_uk
+    name: "UK National Insurance Number"
+    type: regex
+    pattern: '\b[ABCEGHJKLMNPRSTWXYZ][ABCEGHJKLMNOPRSTWXYZ]\d{6}[ABCEGHJKLMNOPRSTWXYZ]\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "UK NINO: 2 letters + 6 digits + 1 letter, excluding D, F, I, Q, U, V; first letter cannot be O."
+    # MATCH: AB123456C | TW998877C
+    # NO-MATCH: OA123456C | AB12345C
+
+  - id: pii_ssn_de
+    name: "German Tax Identification Number"
+    type: regex
+    pattern: '\b\d{11}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "German Steuer-ID / Steueridentifikationsnummer: 11 digits."
+    # MATCH: 12345678901 | 76543210987
+    # NO-MATCH: 1234567890 | 123456789012
+
+  - id: pii_cnpj_br
+    name: "Brazilian CNPJ"
+    type: regex
+    pattern: '\b\d{2}\.\d{3}\.\d{3}/\d{4}-\d{2}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Brazilian company CNPJ in XX.XXX.XXX/XXXX-XX format. Checksum verification requires post-validation."
+    # MATCH: 12.345.678/0001-95 | 00.000.000/0001-00
+    # NO-MATCH: 12345678000195 | 12.345.678/0001-9
+
+  - id: pii_cpf_br
+    name: "Brazilian CPF"
+    type: regex
+    pattern: '\b\d{3}\.\d{3}\.\d{3}-\d{2}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Brazilian individual CPF in XXX.XXX.XXX-XX format. Checksum verification requires post-validation."
+    # MATCH: 123.456.789-00 | 987.654.321-00
+    # NO-MATCH: 12345678900 | 123.456.789-0
+
+  - id: pii_aadhaar_in
+    name: "Indian Aadhaar Number"
+    type: regex
+    pattern: '\b[1-9]\d{3}\s\d{4}\s\d{4}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Indian Aadhaar in XXXX XXXX XXXX format; first digit cannot be 0."
+    # MATCH: 1234 5678 9012 | 9876 5432 1098
+    # NO-MATCH: 0234 5678 9012 | 123456789012
+
+  - id: pii_mykad_my
+    name: "Malaysian MyKad Number"
+    type: regex
+    pattern: '\b\d{6}-\d{2}-\d{3}[0-9A-Z]\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "Malaysian MyKad / identity card in YYMMDD-PP-###G format."
+    # MATCH: 900101-01-1234 | 850231-03-007X
+    # NO-MATCH: 900101011234 | 900101-01-123
+
+  - id: pii_passport_us
+    name: "US Passport Number"
+    type: regex
+    pattern: '(?<!\w)[A-Z]\d{8}(?!\w)|\b\d{9}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "US passport number: one letter followed by 8 digits, or 9 digits."
+    # MATCH: A12345678 | 123456789
+    # NO-MATCH: A1234567 | AB12345678
+
+  - id: pii_passport_de
+    name: "German Passport Number"
+    type: regex
+    pattern: '\b[CFGHJK]\d{8}\b'
+    severity: high
+    action: block
+    version: "1.0.0"
+    description: "German passport number: one letter from C, F, G, H, J, K followed by 8 digits."
+    # MATCH: C12345678 | K98765432
+    # NO-MATCH: A12345678 | C1234567

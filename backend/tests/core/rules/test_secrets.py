@@ -21,7 +21,7 @@ class TestSecretsRulesLoading:
     def test_rule_set_loads_secrets_rules(self, rule_set):
         rules = rule_set.get_rules_by_type("regex")
         secrets_rules = [r for r in rules if r.id.startswith("secret_")]
-        assert len(secrets_rules) == 3
+        assert len(secrets_rules) >= 3
         rule_ids = [r.id for r in secrets_rules]
         assert 'secret_aws_key' in rule_ids
         assert 'secret_jwt' in rule_ids
@@ -31,7 +31,7 @@ class TestSecretsRulesLoading:
         stats = rule_set.get_stats()
         assert stats['total_rules'] >= 3
         assert stats['enabled_rules'] >= 3
-        assert stats['disabled_rules'] == 0
+        assert stats['disabled_rules'] == 1
         assert 'regex' in stats['rules_by_type']
         secrets_rules = {k: v for k, v in stats['rules_by_id'].items() if k.startswith('secret_')}
         assert len(secrets_rules) >= 3

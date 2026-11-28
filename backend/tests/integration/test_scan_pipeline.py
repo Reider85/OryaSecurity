@@ -108,7 +108,7 @@ class TestScanVerdict:
 
     async def test_scan_log_only_rule_allows(self, client, auth_headers) -> None:
         """pii_phone is severity=low/action=log_only, so it must not block."""
-        prompt = "reach me on 42071312345"
+        prompt = "reach me on +7 (999) 123-45-67"
         response = await client.post("/scan", json={"prompt": prompt}, headers=auth_headers)
 
         assert response.status_code == 200

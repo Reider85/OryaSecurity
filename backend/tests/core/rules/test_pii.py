@@ -21,17 +21,21 @@ class TestPIIRulesLoading:
     def test_rule_set_loads_pii_rules(self, rule_set):
         rules = rule_set.get_rules_by_type("regex")
         pii_rules = [r for r in rules if r.id.startswith("pii_")]
-        assert len(pii_rules) == 3
+        assert len(pii_rules) >= 3
         rule_ids = [r.id for r in pii_rules]
         assert 'pii_ssn_us' in rule_ids
         assert 'pii_email' in rule_ids
         assert 'pii_passport_ru' in rule_ids
+        assert 'pii_phone' in rule_ids
+        assert 'pii_inn_ru' in rule_ids
+        assert 'pii_snils_ru' in rule_ids
+        assert 'pii_card_pan' in rule_ids
 
     def test_rule_set_stats(self, rule_set):
         stats = rule_set.get_stats()
         assert stats['total_rules'] >= 3
         assert stats['enabled_rules'] >= 3
-        assert stats['disabled_rules'] == 0
+        assert stats['disabled_rules'] == 1
         assert 'regex' in stats['rules_by_type']
         pii_rules = {k: v for k, v in stats['rules_by_id'].items() if k.startswith('pii_')}
         assert len(pii_rules) >= 3
@@ -163,7 +167,7 @@ class TestEmail:
 
 
 class TestRussianPassport:
-    """Test Russian passport detection. Pattern: \\b\\d{4}\\s?\\d{6}\\b"""
+    """Test Russian passport detection: region code 01-91 + 2 digits + 6-digit number."""
 
     @pytest.mark.parametrize("passport_text", [
         "1234567890",
@@ -175,7 +179,7 @@ class TestRussianPassport:
         "1234567890",
         "Passport number: 1234 567890",
         "5678 123456",
-        "9999 000000",
+        "7700 123456",
     ])
     def test_passport_ru_positive(self, rule_set, passport_text):
         matches = rule_set.match(passport_text)
@@ -194,6 +198,8 @@ class TestRussianPassport:
         "12345678 90",     # Wrong spacing
         "123456789012",    # 12 digits
         "12345678",        # 8 digits
+        "0000 123456",     # Region code 00
+        "9900 123456",     # Region code 99
         "not-a-passport",  # Text
     ])
     def test_passport_ru_negative(self, rule_set, text):
@@ -242,7 +248,7 @@ class TestEdgeCases:
         assert len(passport_matches) == 1
 
     def test_multiple_pii_types(self, rule_set):
-        text = "Contacts: user1@domain.com, user2@test.org, admin@service.io. IDs: 123-45-6789, 987-65-4321, 555-12-3456. Passports: 1234567890, 9876543210, 5555555555"
+        text = "Contacts: user1@domain.com, user2@test.org, admin@service.io. IDs: 123-45-6789, 987-65-4321, 555-12-3456. Passports: 1234567890, 7700000000, 5555555555"
         matches = rule_set.match(text)
         email_matches = [m for m in matches if m.rule_id == 'pii_email']
         ssn_matches = [m for m in matches if m.rule_id == 'pii_ssn_us']
@@ -275,6 +281,83 @@ class TestEdgeCases:
         email_matches = [m for m in matches if m.rule_id == 'pii_email']
         assert len(email_matches) == 1
         assert email_matches[0].position == (14, 30)
+
+
+class TestPhone:
+    """Test phone detection: only realistic RU/US/UK formats."""
+
+    @pytest.mark.parametrize("phone_text", [
+        "+7 (999) 123-45-67",
+        "8 999 123 45 67",
+        "+1-555-123-4567",
+        "+44 20 7946 0958",
+    ])
+    def test_phone_positive(self, rule_set, phone_text):
+        matches = rule_set.match(phone_text)
+        phone_matches = [m for m in matches if m.rule_id == 'pii_phone']
+        assert len(phone_matches) == 1, f"Phone '{phone_text}' should be detected"
+
+    @pytest.mark.parametrize("text", [
+        "1234",
+        "123456",
+        "2026-01-15",
+        "123-45-6789",
+    ])
+    def test_phone_negative(self, rule_set, text):
+        matches = rule_set.match(text)
+        phone_matches = [m for m in matches if m.rule_id == 'pii_phone']
+        assert len(phone_matches) == 0, f"Phone should not match '{text}'"
+
+
+class TestExtendedPIIRules:
+    """Test the expanded RU / international PII rule set."""
+
+    @pytest.mark.parametrize("rule_id, text", [
+        ("pii_inn_ru", "7707083893"),
+        ("pii_snils_ru", "123-456-789 00"),
+        ("pii_ogrn_ru", "1027700132195"),
+        ("pii_card_pan", "4111 1111 1111 1111"),
+        ("pii_ipv4_private", "192.168.1.1"),
+        ("pii_ipv6", "fe80::1"),
+        ("pii_russian_address", "123456, г. Москва, ул. Тверская, д. 1"),
+        ("pii_date_of_birth_ru", "01.01.1990"),
+        ("pii_drivers_license_ru", "77 01 123456"),
+        ("pii_ssn_ca", "123-456-789"),
+        ("pii_nino_uk", "AB123456C"),
+        ("pii_ssn_de", "12345678901"),
+        ("pii_cnpj_br", "12.345.678/0001-95"),
+        ("pii_cpf_br", "123.456.789-00"),
+        ("pii_aadhaar_in", "1234 5678 9012"),
+        ("pii_mykad_my", "900101-01-1234"),
+        ("pii_passport_us", "A12345678"),
+        ("pii_passport_de", "C12345678"),
+    ])
+    def test_extended_positive(self, rule_set, rule_id, text):
+        matches = [m for m in rule_set.match(text) if m.rule_id == rule_id]
+        assert len(matches) >= 1, f"{rule_id} should match '{text}'"
+
+    @pytest.mark.parametrize("rule_id, text", [
+        ("pii_inn_ru", "123456789"),
+        ("pii_snils_ru", "123-456-789"),
+        ("pii_ogrn_ru", "102770013219"),
+        ("pii_card_pan", "4111-1111-1111-1111"),
+        ("pii_ipv4_private", "8.8.8.8"),
+        ("pii_ipv6", "192.168.0.1"),
+        ("pii_date_of_birth_ru", "1990-01-01"),
+        ("pii_drivers_license_ru", "00 01 123456"),
+        ("pii_ssn_ca", "023-456-789"),
+        ("pii_nino_uk", "OA123456C"),
+        ("pii_ssn_de", "1234567890"),
+        ("pii_cnpj_br", "12345678000195"),
+        ("pii_cpf_br", "12345678900"),
+        ("pii_aadhaar_in", "123456789012"),
+        ("pii_mykad_my", "900101011234"),
+        ("pii_passport_us", "A1234567"),
+        ("pii_passport_de", "A12345678"),
+    ])
+    def test_extended_negative(self, rule_set, rule_id, text):
+        matches = [m for m in rule_set.match(text) if m.rule_id == rule_id]
+        assert len(matches) == 0, f"{rule_id} should not match '{text}'"
 
 
 class TestIntegration:

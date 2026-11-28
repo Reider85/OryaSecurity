@@ -34,7 +34,7 @@ async def test_pii_detection():
     test_cases = [
         ("My SSN is 123-45-6789", ["pii_ssn_us"]),
         ("My email is test@example.com", ["pii_email"]),
-        ("My passport is 123456789", ["pii_passport_ru"]),
+        ("My passport is 4500123456", ["pii_passport_ru"]),
         ("Hello world", []),
     ]
     
