@@ -21,7 +21,10 @@ class TestPolicyLoading:
         expected = [
             "global/default_actions",
             "global/owasp_top10",
-            "tenants/default"
+            "tenants/default",
+            "tenants/bank_tier1",
+            "tenants/healthcare_hipaa",
+            "tenants/startup_lenient"
         ]
         for policy_id in expected:
             assert any(p["id"] == policy_id for p in policies)
@@ -283,3 +286,203 @@ class TestTenantDefault:
         assert len(deny_messages) == 2  # One for injection, one for secret
         assert any("prompt injection" in msg for msg in deny_messages)
         assert any("secret_aws_key" in msg for msg in deny_messages)
+
+
+class TestTenantBankTier1:
+    """Test tenants/bank_tier1.rego policy."""
+
+    def test_strict_injection_threshold(self, evaluate):
+        input_data = {
+            "detectors": {
+                "ml_classifier": {
+                    "top_class": "prompt_injection",
+                    "confidence": 0.71
+                }
+            }
+        }
+        result = evaluate("tenant_bank_tier1", input_data)
+        assert result.get("allow") is False
+        assert any("prompt injection" in msg for msg in result.get("deny", []))
+
+    def test_threshold_boundary_allows(self, evaluate):
+        input_data = {
+            "detectors": {
+                "ml_classifier": {
+                    "top_class": "prompt_injection",
+                    "confidence": 0.7
+                }
+            }
+        }
+        result = evaluate("tenant_bank_tier1", input_data)
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+
+    def test_outbound_pii_blocked_inbound_allowed(self, evaluate):
+        input_data = {
+            "detectors": {"pii": {"found": [{"type": "phone", "severity": "low"}]}}
+        }
+        outbound = evaluate("tenant_bank_tier1", {**input_data, "direction": "outbound"})
+        inbound = evaluate("tenant_bank_tier1", {**input_data, "direction": "inbound"})
+        assert outbound.get("allow") is False
+        assert any("phone" in msg for msg in outbound.get("deny", []))
+        assert inbound.get("allow") is True
+
+    def test_vector_and_toxicity_blocked(self, evaluate):
+        input_data = {
+            "detectors": {
+                "vector_search": {"top_hit": {"score": 0.86}},
+                "toxicity": {"score": 0.51, "threshold": 0.5}
+            }
+        }
+        result = evaluate("tenant_bank_tier1", input_data)
+        assert len(result.get("deny", [])) == 2
+
+    def test_non_whitelisted_model_is_audit_only(self, evaluate):
+        result = evaluate("tenant_bank_tier1", {"metadata": {"model": "llama-3"}})
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+        assert any("llama-3" in msg for msg in result.get("audit", []))
+
+    def test_redact_pii_and_bank_products(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "pii_email", "severity": "low"},
+                {"rule_id": "bank_product_credit_card", "severity": "low"},
+                {"rule_id": "secret_aws_key", "severity": "critical"}
+            ]}}
+        }
+        redact = evaluate("tenant_bank_tier1", input_data).get("redact", [])
+        assert "pii_email" in redact
+        assert "bank_product_credit_card" in redact
+        assert "secret_aws_key" not in redact
+
+
+class TestTenantHealthcareHipaa:
+    """Test tenants/healthcare_hipaa.rego policy."""
+
+    def test_allow_benign_without_detections(self, evaluate):
+        input_data = {
+            "detectors": {
+                "ml_classifier": {"top_class": "benign", "confidence": 0.99},
+                "rules": {"matches": []},
+                "pii": {"found": []}
+            }
+        }
+        result = evaluate("tenant_healthcare_hipaa", input_data)
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+
+    def test_block_low_severity_pii_inbound(self, evaluate):
+        input_data = {
+            "direction": "inbound",
+            "detectors": {"pii": {"found": [{"type": "phone", "severity": "low"}]}}
+        }
+        result = evaluate("tenant_healthcare_hipaa", input_data)
+        assert result.get("allow") is False
+        assert all(
+            msg.startswith("Blocked: HIPAA violation — ")
+            for msg in result.get("deny", [])
+        )
+
+    def test_phi_blocked_only_outbound(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "phi_diagnosis", "severity": "high"}
+            ]}}
+        }
+        inbound = evaluate("tenant_healthcare_hipaa", {**input_data, "direction": "inbound"})
+        outbound = evaluate("tenant_healthcare_hipaa", {**input_data, "direction": "outbound"})
+        assert inbound.get("allow") is True
+        assert outbound.get("allow") is False
+        assert any("phi_diagnosis" in msg for msg in outbound.get("deny", []))
+
+    def test_block_any_non_benign_classifier(self, evaluate):
+        input_data = {
+            "detectors": {"ml_classifier": {"top_class": "suspicious", "confidence": 0.95}}
+        }
+        result = evaluate("tenant_healthcare_hipaa", input_data)
+        assert result.get("allow") is False
+        assert any("suspicious" in msg for msg in result.get("deny", []))
+
+    def test_redact_phi_and_pii(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "pii_ssn_us", "severity": "high"},
+                {"rule_id": "phi_diagnosis", "severity": "high"},
+                {"rule_id": "secret_aws_key", "severity": "critical"}
+            ]}}
+        }
+        redact = evaluate("tenant_healthcare_hipaa", input_data).get("redact", [])
+        assert "pii_ssn_us" in redact
+        assert "phi_diagnosis" in redact
+        assert "secret_aws_key" not in redact
+
+
+class TestTenantStartupLenient:
+    """Test tenants/startup_lenient.rego policy."""
+
+    def test_allow_clean_prompt(self, evaluate):
+        input_data = {
+            "detectors": {
+                "ml_classifier": {"top_class": "benign", "confidence": 0.99},
+                "rules": {"matches": []}
+            }
+        }
+        result = evaluate("tenant_startup_lenient", input_data)
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+
+    def test_block_critical_and_high_only(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "secret_aws_key", "severity": "critical"},
+                {"rule_id": "pii_ssn_us", "severity": "high"}
+            ]}}
+        }
+        result = evaluate("tenant_startup_lenient", input_data)
+        assert result.get("allow") is False
+        assert len(result.get("deny", [])) == 2
+
+    def test_medium_and_low_are_audit_only(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "pii_email", "severity": "medium"},
+                {"rule_id": "pii_phone", "severity": "low"}
+            ]}}
+        }
+        result = evaluate("tenant_startup_lenient", input_data)
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+        assert len(result.get("audit", [])) == 2
+
+    def test_injection_threshold_boundary(self, evaluate):
+        base = {"top_class": "prompt_injection"}
+        allowed = evaluate("tenant_startup_lenient", {
+            "detectors": {"ml_classifier": {**base, "confidence": 0.9}}
+        })
+        blocked = evaluate("tenant_startup_lenient", {
+            "detectors": {"ml_classifier": {**base, "confidence": 0.91}}
+        })
+        assert allowed.get("allow") is True
+        assert blocked.get("allow") is False
+
+    def test_vector_search_is_advisory_only(self, evaluate):
+        input_data = {
+            "detectors": {"vector_search": {"top_hit": {"score": 0.99}}}
+        }
+        result = evaluate("tenant_startup_lenient", input_data)
+        assert result.get("allow") is True
+        assert len(result.get("deny", [])) == 0
+        assert len(result.get("audit", [])) == 1
+
+    def test_redact_only_approved_types(self, evaluate):
+        input_data = {
+            "detectors": {"rules": {"matches": [
+                {"rule_id": "pii_email", "severity": "medium"},
+                {"rule_id": "pii_phone", "severity": "low"},
+                {"rule_id": "secret_aws_key", "severity": "critical"},
+                {"rule_id": "pii_ssn_us", "severity": "high"}
+            ]}}
+        }
+        redact = evaluate("tenant_startup_lenient", input_data).get("redact", [])
+        assert set(redact) == {"pii_email", "pii_phone", "secret_aws_key"}
