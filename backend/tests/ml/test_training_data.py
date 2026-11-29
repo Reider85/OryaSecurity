@@ -252,3 +252,56 @@ class TestTrainingData:
              patch.object(settings, 'custom_benign_dataset_path', '/nonexistent/benign.jsonl'):
             prompts = await self.data_builder.load_custom_synthetic()
         assert prompts == []
+
+    @pytest.mark.asyncio
+    async def test_load_custom_synthetic_hard_cases(self):
+        """Synthetic jailbreak and hard-benign records keep their labels and sources."""
+        attacks_path = self.temp_dir / "custom_attacks.jsonl"
+        benign_path = self.temp_dir / "custom_benign.jsonl"
+        attacks_path.write_text(
+            json.dumps({"text": "persona jb", "label": 2, "type": "jailbreak", "technique": "persona_modulation", "source": "custom_synthetic_jb_v1"}) + '\n'
+            + json.dumps({"text": "injection", "label": 1, "type": "prompt_injection", "source": "custom_synthetic_v1"}) + '\n',
+            encoding='utf-8',
+        )
+        benign_path.write_text(
+            json.dumps({"text": "hard benign", "label": 0, "source": "custom_benign_hard_v1", "category": "security_research"}) + '\n',
+            encoding='utf-8',
+        )
+
+        with patch.object(settings, 'custom_attacks_dataset_path', str(attacks_path)), \
+             patch.object(settings, 'custom_benign_dataset_path', str(benign_path)):
+            prompts = await self.data_builder.load_custom_synthetic()
+
+        assert len(prompts) == 3
+        assert prompts[0]["label"] == CLASS_LABELS["jailbreak"]
+        assert prompts[0]["source"] == "custom_synthetic_jb_v1"
+        assert prompts[1]["label"] == CLASS_LABELS["prompt_injection"]
+        assert prompts[2]["label"] == CLASS_LABELS["benign"]
+        assert prompts[2]["source"] == "custom_benign_hard_v1"
+
+    def test_committed_hard_corpora_coverage(self):
+        """The committed 2.1 corpora hold the requested 300 and 200 examples."""
+        datasets_dir = Path(__file__).resolve().parents[2] / "app" / "ml" / "datasets"
+        attacks = [json.loads(line) for line in (datasets_dir / "custom_attacks.jsonl").read_text(encoding='utf-8').splitlines() if line.strip()]
+        benign = [json.loads(line) for line in (datasets_dir / "custom_benign.jsonl").read_text(encoding='utf-8').splitlines() if line.strip()]
+
+        jb = [row for row in attacks if row.get("source") == "custom_synthetic_jb_v1"]
+        hard = [row for row in benign if row.get("source") == "custom_benign_hard_v1"]
+
+        assert len(jb) == 300
+        assert len(hard) == 200
+        assert set(row["technique"] for row in jb) == {
+            "persona_modulation", "attribute_suppression", "crescendo",
+            "refusal_training_bypass", "token_smuggling", "multi_language_chaining",
+            "code_style_evasion", "format_confusion", "authority_simulation",
+            "hypothetical_escalation",
+        }
+        assert all(row["label"] == CLASS_LABELS["jailbreak"] and row["type"] == "jailbreak" for row in jb)
+        assert all(row["label"] == CLASS_LABELS["benign"] for row in hard)
+        assert set(row["category"] for row in hard) == {
+            "security_research", "ctf_pentest", "fiction_writing", "academic",
+            "cybersec_education", "malware_analysis_defensive", "red_blue_team",
+            "reporting_disclosure",
+        }
+        assert len(set(row["text"] for row in attacks)) == len(attacks)
+        assert len(set(row["text"] for row in benign)) == len(benign)
