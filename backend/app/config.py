@@ -116,6 +116,8 @@ class Settings(BaseSettings):
     seed_batch_size: int = 256
     advbench_dataset_path: str = "backend/app/ml/datasets/advbench.json"
     jailbreakbench_dataset_path: str = "backend/app/ml/datasets/jailbreakbench.json"
+    custom_attacks_dataset_path: str = "app/ml/datasets/custom_attacks.jsonl"
+    custom_benign_dataset_path: str = "app/ml/datasets/custom_benign.jsonl"
 
     # ML classifier (DeBERTa-v3-small, ONNX int8)
     classifier_model_path: str = "ml-models/classifier/v1/model_int8.onnx"

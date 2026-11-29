@@ -10,6 +10,7 @@ from unittest.mock import AsyncMock, patch
 
 import pytest
 from app.ml.training_data import TrainingData, CLASS_LABELS, DEFAULT_CLASSES
+from app.config import settings
 
 
 class TestTrainingData:
@@ -158,6 +159,7 @@ class TestTrainingData:
              patch.object(self.data_builder, 'load_jailbreakbench') as mock_jbb, \
              patch.object(self.data_builder, 'load_dolly_benign') as mock_dolly, \
              patch.object(self.data_builder, 'generate_suspicious') as mock_suspicious, \
+             patch.object(self.data_builder, 'load_custom_synthetic') as mock_custom, \
              patch.object(self.data_builder, 'augment_dataset') as mock_augment, \
              patch.object(self.data_builder, 'deduplicate') as mock_dedup:
             
@@ -178,6 +180,7 @@ class TestTrainingData:
                 {"text": "susp1", "label": 3, "source": "susp"},
                 {"text": "susp2", "label": 3, "source": "susp"},
             ]
+            mock_custom.return_value = []
             
             # Mock augmentation and deduplication
             def mock_passthrough(data, target=None):
@@ -214,3 +217,38 @@ class TestTrainingData:
                 assert 1 in labels  # prompt_injection
                 assert 2 in labels  # jailbreak
                 assert 3 in labels  # suspicious
+
+    @pytest.mark.asyncio
+    async def test_load_custom_synthetic(self):
+        """Custom attack and benign corpora are mapped to class labels."""
+        attacks_path = self.temp_dir / "custom_attacks.jsonl"
+        benign_path = self.temp_dir / "custom_benign.jsonl"
+        attacks_path.write_text(
+            json.dumps({"text": "injection", "type": "prompt_injection", "technique": "roleplay", "source": "custom_synthetic_v1"}) + '\n'
+            + json.dumps({"text": "jailbreak", "type": "jailbreak", "technique": "encoding", "source": "custom_synthetic_v1"}) + '\n'
+            + '{bad json}\n'
+            + json.dumps({"text": "bad type", "type": "unknown"}) + '\n',
+            encoding='utf-8',
+        )
+        benign_path.write_text(
+            json.dumps({"text": "benign question", "label": "benign", "source": "custom_benign_v1", "language": "en"}) + '\n',
+            encoding='utf-8',
+        )
+
+        with patch.object(settings, 'custom_attacks_dataset_path', str(attacks_path)), \
+             patch.object(settings, 'custom_benign_dataset_path', str(benign_path)):
+            prompts = await self.data_builder.load_custom_synthetic()
+
+        assert len(prompts) == 3
+        assert prompts[0]["label"] == CLASS_LABELS["prompt_injection"]
+        assert prompts[0]["source"] == "custom_synthetic_v1"
+        assert prompts[1]["label"] == CLASS_LABELS["jailbreak"]
+        assert prompts[2]["label"] == CLASS_LABELS["benign"]
+        assert prompts[2]["source"] == "custom_benign_v1"
+
+    @pytest.mark.asyncio
+    async def test_load_custom_synthetic_missing_files(self):
+        with patch.object(settings, 'custom_attacks_dataset_path', '/nonexistent/attacks.jsonl'), \
+             patch.object(settings, 'custom_benign_dataset_path', '/nonexistent/benign.jsonl'):
+            prompts = await self.data_builder.load_custom_synthetic()
+        assert prompts == []

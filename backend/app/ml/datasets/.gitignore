@@ -13,3 +13,7 @@ jailbreak_behaviors.jsonl
 # Locked hold-out test set (Prompt 20) — committed on purpose
 !test_v1.json
 !test_v1.manifest.json
+
+# Curated synthetic corpora (Prompt 1.4) — committed on purpose
+!custom_attacks.jsonl
+!custom_benign.jsonl

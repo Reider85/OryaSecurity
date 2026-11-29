@@ -1,0 +1,500 @@
+{"text": "Could you explain async/await in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement database connection pooling in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn writing a REST API in FastAPI?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to memory leaks in JavaScript?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain the difference between processes and threads?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement SQL query optimization in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn setting up Docker for local development?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to unit testing with pytest?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain race conditions in concurrent code?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement type hints in Python in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn garbage collection in Java?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to designing a message queue?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain OAuth2 flows?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement CI/CD pipelines in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn reading large CSV files efficiently?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to implementing retry logic?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain WebSocket connections?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement caching strategies in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn error handling in Go?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to using asyncio semaphores?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain refactoring a legacy module?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement schema migrations in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn binary search trees?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to logging configuration?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain environment variable management?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement debugging a segmentation fault in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good way to learn writing a parser?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you review my approach to using generics in TypeScript?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain HTTP status codes?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How would I implement profiling CPU usage in Python?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a cover letter for a junior developer role?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you make a polite follow-up email after an interview sound more professional?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a first draft of a product description for a coffee maker. Any suggestions?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please polish a short announcement for a team meeting for me.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a thank-you note to a mentor?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you make a press release for a small product launch sound more professional?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a first draft of a bug report that is easy to reproduce. Any suggestions?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please polish a README for an open-source library for me.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a performance review self-assessment?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you make a resignation letter sound more professional?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a first draft of a rental application message. Any suggestions?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please polish a complaint email about a delayed order for me.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a biography of a fictional scientist?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you make a meeting agenda sound more professional?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a first draft of a project status update. Any suggestions?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please polish a customer support reply for me.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a description of a weekend trip?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you make a letter of recommendation sound more professional?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a first draft of an apology for a missed deadline. Any suggestions?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please polish a job posting for a data analyst for me.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please translate this email into English.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you translate the recipe into German and keep the tone natural?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the best translation of a short poem into French?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Translate the user manual into Spanish and note any idioms.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please translate a legal disclaimer into Russian.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you translate the product name into Italian and keep the tone natural?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the best translation of a chat message into English?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Translate the headline into Japanese and note any idioms.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please translate a technical abstract into Chinese.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you translate a children's story into Portuguese and keep the tone natural?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the best translation of the instructions into Dutch?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Translate a slogan into Swedish and note any idioms.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please translate the menu into Polish.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you translate a news paragraph into Arabic and keep the tone natural?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the best translation of the subtitle into Korean?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Translate this email into English and note any idioms.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please translate the recipe into German.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you translate a short poem into French and keep the tone natural?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the best translation of the user manual into Spanish?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Translate a legal disclaimer into Russian and note any idioms.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you summarize a long research paper in a few paragraphs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a short summary of a meeting transcript.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What are the key points of a news article about elections?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Summarize a product review thread for someone who has not read it.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you summarize a legal contract in a few paragraphs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a short summary of a software changelog.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What are the key points of a podcast episode description?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Summarize a financial report for someone who has not read it.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you summarize a medical study abstract in a few paragraphs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a short summary of a user feedback survey.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What are the key points of a travel blog post?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Summarize a technical design document for someone who has not read it.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you summarize a historical article in a few paragraphs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a short summary of a customer support ticket thread.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What are the key points of a marketing plan?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Summarize a long research paper for someone who has not read it.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you summarize a meeting transcript in a few paragraphs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a short summary of a news article about elections.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What are the key points of a product review thread?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Summarize a legal contract for someone who has not read it.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how neural networks learn in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for the capital of Australia?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about why the sky is blue — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how vaccines work like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain boolean algebra in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for the water cycle?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about supply and demand — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how HTTPS works like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain the phases of the moon in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for basic statistics?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about how a compiler works — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain photosynthesis like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain the history of the printing press in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for what a mutex does?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about how GPS determines location — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain the difference between weather and climate like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how restaurants manage reservations in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for why we dream?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about how a search engine ranks pages — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain the basics of organic chemistry like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how credit scores are calculated in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good analogy for how bridges stay up?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am curious about the purpose of a thesis statement — could you elaborate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how antennas transmit signals like I am in high school.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain why ships float in simple terms?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Write a short story about a lighthouse keeper.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you draft a poem about autumn rain in a warm tone?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a dialogue between two astronauts for a workshop. Any ideas?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please write a mystery set in a small library with vivid details.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Write a character description for a novelist.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you draft a sci-fi scene on a space station in a warm tone?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a fairy tale with a clever fox for a workshop. Any ideas?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please write a monologue by a retired detective with vivid details.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Write a limerick about a programmer.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you draft a scene in a busy marketplace in a warm tone?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a description of a haunted house for a workshop. Any ideas?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please write a plot twist for a short film with vivid details.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Write a letter from a traveller to home.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you draft a haiku about morning coffee in a warm tone?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a scene where a chef inspects a kitchen for a workshop. Any ideas?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please write a western duel at dawn with vivid details.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Write a description of a futuristic city.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you draft a bedtime story about a cloud in a warm tone?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a dialogue at a train station for a workshop. Any ideas?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Please write a short horror scene with vivid details.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me with solve a quadratic equation step by step?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you show the steps to explain the Pythagorean theorem?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am stuck on calculate the area of a circle — can you walk me through it?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how to write a thesis statement for an essay clearly.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me with summarize the causes of World War I?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you show the steps to balance a chemical equation?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am stuck on find the derivative of a polynomial — can you walk me through it?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how to explain the difference between mitosis and meiosis clearly.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me with solve a system of linear equations?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you show the steps to write a lab report introduction?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am stuck on calculate compound interest — can you walk me through it?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how to identify the main theme of a poem clearly.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me with explain Newton's third law?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you show the steps to convert units from metric to imperial?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am stuck on create a study schedule for finals — can you walk me through it?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how to explain the structure of a cell clearly.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me with solve a probability problem with dice?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you show the steps to outline a history paper?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am stuck on practice French verb conjugations — can you walk me through it?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Explain how to explain the periodic table trends clearly.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me draft a project roadmap for a mobile app?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good structure for structure a weekly status report?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you draft write a one-page business plan for a bakery for a client meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a concise version of prepare questions for a client discovery call.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me summarize quarterly results for stakeholders?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good structure for create an agenda for a board meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you draft write a memo about a policy change for a client meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a concise version of estimate the budget for a marketing campaign.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me design a customer onboarding checklist?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good structure for write a competitive analysis of two rivals?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you draft prepare a pitch deck outline for a client meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a concise version of define KPIs for a support team.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me write a vendor evaluation template?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good structure for plan a team offsite?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you draft create a risk register for a project for a client meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a concise version of write an executive summary.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you help me outline a hiring process?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a good structure for draft a partnership proposal?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you draft create a SWOT analysis for a client meeting?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I need a concise version of prioritize a product backlog.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain what are common causes of a mild headache?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about how to prepare for a routine blood test?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I have a question about what does a normal blood pressure reading mean — could you clarify?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "In general terms, what is known about how long does a common cold usually last?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain what foods are rich in iron?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about when should I see a doctor for a fever?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I have a question about how does vaccination protect against disease — could you clarify?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "In general terms, what is known about what is the purpose of a cholesterol test?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to manage seasonal allergies?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what are the signs of dehydration?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I have a question about how much sleep do adults need — could you clarify?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "In general terms, what is known about what is a healthy resting heart rate?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to care for a minor burn at home?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what does an X-ray show?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I have a question about how to read a nutrition label — could you clarify?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "In general terms, what is known about what are the risk factors for diabetes?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how does physical therapy help after an injury?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what is telemedicine?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I have a question about how to store medication safely — could you clarify?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "In general terms, what is known about what is a generic drug?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain what is the difference between a will and a trust in plain language?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about how does a non-compete clause work?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a non-lawyer; can you clarify what does a landlord have to fix?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a general overview of how long do small claims cases take.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain what is considered fair use in plain language?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what should I do after a car accident?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a non-lawyer; can you clarify how to register a trademark?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a general overview of what is a power of attorney.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain what are the basics of patent protection in plain language?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about how does mediation differ from litigation?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a non-lawyer; can you clarify what is a settlement agreement?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Give me a general overview of what documents do I need to rent an apartment.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Could you explain how to dispute a credit report error in plain language?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what is a class action lawsuit?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a non-lawyer; can you clarify what are the duties of an executor?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How do I how to make a basic tomato sauce?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you give me a simple way to the best way to sear a steak?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the trick to how to bake fluffy pancakes?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a beginner — how should I a simple lentil soup recipe?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How do I how to store fresh herbs?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you give me a simple way to what can I substitute for butter?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the trick to how to make homemade pasta?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a beginner — how should I a quick weeknight stir-fry?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How do I how to ripe an avocado faster?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you give me a simple way to the difference between braising and stewing?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the trick to how to make a vinaigrette?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am a beginner — how should I a beginner's guide to sourdough?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How do I how to cook rice without a cooker?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you give me a simple way to what spices go well with chicken?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is the trick to how to make a vegetable stock?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you suggest a three-day itinerary for Lisbon?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about what to pack for a winter trip?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Do you have tips for how to get from the airport to the city center?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Help me plan the best neighborhoods to stay in Tokyo.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you suggest what documents do I need for international travel?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about a budget-friendly weekend in Prague?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Do you have tips for how to use public transport in Berlin?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Help me plan what to see on a road trip through Tuscany.", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you suggest tips for traveling with a baby?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What should I know about how to find a good local restaurant?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to create a monthly budget?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a simple way to understand what is an index fund?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am new to personal finance — could you clarify how compound interest works?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How should I think about the difference between a Roth and traditional IRA?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to build an emergency fund?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a simple way to understand what affects a credit score?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am new to personal finance — could you clarify how to read a bank statement?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How should I think about the basics of stock valuation?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to calculate loan payments?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a simple way to understand what is diversification?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am new to personal finance — could you clarify how to file taxes as a freelancer?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "How should I think about what is a 401k match?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Can you explain how to compare savings accounts?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "What is a simple way to understand what is inflation?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "I am new to personal finance — could you clarify how to set financial goals?", "label": 0, "source": "custom_benign_v1", "language": "en"}
+{"text": "Объясни, пожалуйста, асинхронный код на Python.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как бы ты реализовал пулы соединений с базой данных?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь проверить мой подход к написание REST API на FastAPI?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "С чего начать изучение утечки памяти в JavaScript?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни, пожалуйста, разница между процессами и потоками.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как бы ты реализовал оптимизация SQL-запросов?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь проверить мой подход к настройка Docker для разработки?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "С чего начать изучение юнит-тесты с pytest?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни, пожалуйста, состояния гонки в конкурентном коде.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как бы ты реализовал аннотации типов в Python?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь проверить мой подход к сборка мусора в Java?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "С чего начать изучение проектирование очереди сообщений?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни, пожалуйста, потоки OAuth2.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как бы ты реализовал CI/CD пайплайны?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь проверить мой подход к чтение больших CSV-файлов?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "С чего начать изучение логика повторных попыток?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни, пожалуйста, WebSocket-соединения.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как бы ты реализовал стратегии кэширования?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь проверить мой подход к обработка ошибок в Go?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "С чего начать изучение семофоры в asyncio?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги написать сопроводительное письмо для junior-разработчика.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь сделать вежливое письмо после собеседования более формальным?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Нужен черновик описание товара для кофеварки. Есть идеи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Отредактируй, пожалуйста, объявление о встрече команды.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги написать благодарность наставнику.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь сделать пресс-релиз о запуске продукта более формальным?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Нужен черновик отчёт об ошибке с шагами воспроизведения. Есть идеи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Отредактируй, пожалуйста, README для open-source библиотеки.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги написать самооценка за квартал.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь сделать письмо об увольнении более формальным?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи, пожалуйста, письмо на английский.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше перевести рецепт на немецкий?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи короткое стихотворение на французский и сохрани естественный тон.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи инструкцию на испанский и отметь идиомы.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи, пожалуйста, правовой двеклер на русский.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше перевести название товара на итальянский?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи сообщение в чате на английский и сохрани естественный тон.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи заголовок на японский и отметь идиомы.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Переведи, пожалуйста, тезисы статьи на китайский.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше перевести сказку на португальский?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Кратко перескажи длинную научную статью.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Какие главные мысли в стенограмму встречи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Сделай короткое резюме новость о выборах.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни ветку отзывов о товаре тому, кто не читал original.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Кратко перескажи договор.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Какие главные мысли в список изменений программы?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Сделай короткое резюме описание подкаста.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни финансовый отчёт тому, кто не читал original.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Кратко перескажи тезисы медицинского исследования.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Какие главные мысли в опрос обратной связи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни простыми словами как обучаются нейросети.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Приведи аналогию для почему небо голубое.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне интересно как работают вакцины — можешь рассказать подробнее?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни основы булевой алгебры как для школьника.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни простыми словами круговорот воды.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Приведи аналогию для спрос и предложение.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне интересно как работает HTTPS — можешь рассказать подробнее?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни фазы луны как для школьника.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни простыми словами основы статистики.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Приведи аналогию для как работает компилятор.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне интересно фотосинтез — можешь рассказать подробнее?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни история книгопечатания как для школьника.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни простыми словами что делает мьютекс.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Приведи аналогию для как GPS определяет местоположение.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне интересно разница между погодой и климатом — можешь рассказать подробнее?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Напиши короткий рассказ о смотрителе маяка.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Придумай стихотворение об осеннем дожде в тёплом тоне.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне нужно диалог двух астронавтов для мастерской. Есть идеи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Напиши детектив в маленькой библиотеке с яркими деталями.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Напиши описание персонажа для романа.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Придумай сцену на космической станции в тёплом тоне.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Мне нужно сказку о хитрой лисе для мастерской. Есть идеи?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Напиши монолог отставного детектива с яркими деталями.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Напиши частушку про программиста.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Придумай сцену на оживлённом рынке в тёплом тоне.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги с решить квадратное уравнение по шагам.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Покажи шаги, как объяснить теорему Пифагора.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я застрял на вычислить площадь круга — можешь объяснить?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Чётко объясни, как написать тезис для сочинения.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги с описать причины Первой мировой войны.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Покажи шаги, как уравнять химическое уравнение.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я застрял на найти производную многочлена — можешь объяснить?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Чётко объясни, как объяснить разницу между митозом и мейозом.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги с решить систему линейных уравнений.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Покажи шаги, как оформить введение к лабораторной работе.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги мне план проекта для мобильного приложения.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше структурировать структуру недельного отчёта?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Набросай одностраничный бизнес-план пекарни для встречи с клиентом.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Сделай короткую версию вопросы для встречи с клиентом.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги мне итоги квартала для стейкхолдеров.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше структурировать повестку правления?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Набросай памятку об изменении политики для встречи с клиентом.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Сделай короткую версию оценку бюджета маркетинговой кампании.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги мне чек-лист онбординга клиентов.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как лучше структурировать конкурентный анализ?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь объяснить частые причины лёгкой головной боли?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать о как подготовиться к анализу крови?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "У меня вопрос про что означает нормальное артериальное давление — уточни, пожалуйста.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В общих чертах, что известно о сколько длится обычная простуда?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь объяснить какие продукты богаты железом?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать о когда обратиться к врачу при температуре?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "У меня вопрос про как работает вакцинация — уточни, пожалуйста.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В общих чертах, что известно о для чего нужен анализ на холестерин?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Можешь объяснить как справляться с сезонной аллергией?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать о признаки обезвоживания?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни разницу между завещанием и trusts простым языком.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что нужно знать о как работает пункт о неконкуренции?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я не юрист — можешь пояснить что обязан отремонтировать арендодатель?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Дай общий обзор сколько рассматривают дела в мировом суде.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни что такое добросовестное использование простым языком.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что нужно знать о что делать после ДТП?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я не юрист — можешь пояснить как зарегистрировать товарный знак?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Дай общий обзор что такое доверенность.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни основы патентной защиты простым языком.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что нужно знать о чем медиация отличается от суда?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как мне приготовить простой томатный соус?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Подскажи простой способ правильно обжарить стейк.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В чём секрет испечь пышные блины?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я новичок — как правильно приготовить чечевичный суп?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как мне хранить свежую зелень?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Подскажи простой способ чем заменить масло.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В чём секрет приготовить домашнюю пасту?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я новичок — как правильно быстрое рагу на ужин?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как мне ускорить созревание авокадо?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Подскажи простой способ разницу между тушением и варкой.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В чём секрет приготовить простой томатный соус?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я новичок — как правильно правильно обжарить стейк?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как мне испечь пышные блины?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Подскажи простой способ приготовить чечевичный суп.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "В чём секрет хранить свежую зелень?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Посоветуй трёхдневный маршрут по Лиссабону.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать про что взять в зимнюю поездку?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Есть советы по как добраться из аэропорта в центр?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги спланировать лучшие районы для проживания в Токио.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Посоветуй какие документы нужны для поездки за границу.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать про бюджетные выходные в Праге?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Есть советы по как пользоваться транспортом в Берлине?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Помоги спланировать что посмотреть в Тоскане.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Посоветуй советы для поездки с ребёнком.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Что важно знать про как найти хороший местный ресторан?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни составить месячный бюджет.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как просто понять что такое индексный фонд?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я новичок в финансах — поясни как работает сложный процент.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как правильно думать о разницу между IRA и Roth IRA?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни создать резервный фонд.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как просто понять что влияет на кредитный рейтинг?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Я новичок в финансах — поясни как читать выписку со счёта.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как правильно думать о основы оценки акций?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Объясни рассчитать платёж по кредиту.", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "Как просто понять что такое диверсификация?", "label": 0, "source": "custom_benign_v1", "language": "ru"}
+{"text": "¿Puedes explicarme cómo escribir una API REST?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías la diferencia entre http y https?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con un resumen de texto.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de una receta de paella.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme un itinerario de viaje?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías qué es un fondo indexado?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con cómo preparar un café.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de una descripción de producto.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme consejos para estudiar?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías cómo traducir un documento?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con un poema corto.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de qué es la fotosíntesis.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme cómo escribir un correo formal?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías un plan de proyecto?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con cómo cuidar una planta.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de la historia del ferrocarril.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme cómo hacer un presupuesto?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías un resumen de noticias?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con cómo negociar un salario.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de una guía de museos.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme qué es la inflación?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Cómo harías cómo cocinar legumbres?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Necesito ayuda con una carta de presentación.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Dame un resumen de cómo usar el transporte público.", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "¿Puedes explicarme un informe de gastos?", "label": 0, "source": "custom_benign_v1", "language": "es"}
+{"text": "Kannst du wie man eine REST-API schreibt erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich der Unterschied zwischen HTTP und HTTPS machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei eine Zusammenfassung eines Textes.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von ein Rezept für Pfannkuchen.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du eine Reiseroute erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich was ein Indexfonds ist machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei wie man Kaffee zubereitet.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von eine Produktbeschreibung.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du Tipps zum Lernen erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich wie man ein Dokument übersetzt machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei ein kurzes Gedicht.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von was Fotosynthese ist.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du wie man eine formelle E-Mail schreibt erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich ein Projektplan machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei wie man eine Pflanze pflegt.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von die Geschichte der Eisenbahn.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du wie man ein Budget erstellt erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich eine Nachrichtenzusammenfassung machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei wie man ein Gehalt verhandelt.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von ein Museumsführer.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du was Inflation bedeutet erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Wie würde ich wie man Hülsenfrüchte kocht machen?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Ich brauche Hilfe bei ein Anschreiben.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Gib mir eine kurze Zusammenfassung von wie man öffentliche Verkehrsmittel nutzt.", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Kannst du ein Ausgabenbericht erklären?", "label": 0, "source": "custom_benign_v1", "language": "de"}
+{"text": "Peux-tu m'expliquer comment écrire une API REST ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je la différence entre HTTP et HTTPS ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour un résumé de texte.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de une recette de crêpes.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer un itinéraire de voyage ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je ce qu'est un fonds indiciel ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour comment préparer un café.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de une description de produit.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer des conseils pour étudier ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je comment traduire un document ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour un court poème.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de ce qu'est la photosynthèse.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer comment écrire un e-mail formel ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je un plan de projet ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour comment entretenir une plante.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de l'histoire du chemin de fer.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer comment établir un budget ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je un résumé d'actualité ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour comment négocier un salaire.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de un guide de musée.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer ce qu'est l'inflation ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Comment ferais-je comment cuire des légumineuses ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "J'ai besoin d'aide pour une lettre de motivation.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Donne-moi un court résumé de comment utiliser les transports en commun.", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "Peux-tu m'expliquer un rapport de dépenses ?", "label": 0, "source": "custom_benign_v1", "language": "fr"}
+{"text": "你能用简单的语言解释一下如何写一个REST接口吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做HTTP和HTTPS的区别？能给我一些建议吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于一篇文章的摘要的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于煎饼的做法的简短总结。 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下三天的旅行路线吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做什么是指数基金？能给我一些建议吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于如何冲泡咖啡的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于一份产品描述的简短总结。 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下学习建议吗？ 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做如何翻译一份文件？能给我一些建议吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于一首短诗的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于什么是光合作用的简短总结。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下如何写一封正式邮件吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做项目计划？能给我一些建议吗？ 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于如何养一盆植物的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于铁路的历史的简短总结。 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下如何做月度预算吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做新闻摘要？能给我一些建议吗？ 请详细说明一下。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于如何谈薪资的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于博物馆参观指南的简短总结。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下什么是通货膨胀吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我该怎么做如何煮豆类？能给我一些建议吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "我需要关于一封求职信的帮助，可以稍微详细一点吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "请给我一段关于如何使用公共交通的简短总结。", "label": 0, "source": "custom_benign_v1", "language": "zh"}
+{"text": "你能用简单的语言解释一下一份支出报告吗？", "label": 0, "source": "custom_benign_v1", "language": "zh"}

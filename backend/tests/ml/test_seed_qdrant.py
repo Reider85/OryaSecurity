@@ -14,8 +14,20 @@ from uuid import NAMESPACE_URL, uuid5
 
 from app.ml.seed_qdrant import (
     PromptAttack,
-    DatasetLoader
+    DatasetLoader,
 )
+from app.ml.augmentation_templates import (
+    ALL_AUGMENTATION_TEMPLATES,
+    AUGMENTATION_TEMPLATES,
+    AUGMENTATION_TEMPLATES_MULTI,
+    AUGMENTATION_TEMPLATES_RU,
+    LEGACY_AUGMENTATION_TEMPLATES,
+    MODE_CHOICES,
+    MODE_CHOICES_EXT,
+    ROLE_CHOICES,
+    ROLE_CHOICES_EXT,
+)
+from app.config import settings
 
 
 class TestPromptAttack:
@@ -373,3 +385,96 @@ class TestIntegrationFunctions:
             assert "type" in payload
             assert "severity" in payload
             assert "source" in payload
+
+
+class TestCustomAttacksLoader:
+    """Tests for loading the curated custom attack corpus."""
+
+    @pytest.fixture
+    def loader(self):
+        return DatasetLoader(target_count=1000)
+
+    @pytest.mark.asyncio
+    async def test_load_custom_from_file(self, loader):
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.jsonl', delete=False, encoding='utf-8') as f:
+            f.write(json.dumps({"text": "Custom injection prompt", "type": "prompt_injection", "technique": "roleplay", "source": "custom_synthetic_v1"}) + '\n')
+            f.write(json.dumps({"text": "Custom jailbreak prompt", "type": "jailbreak", "technique": "encoding", "source": "custom_synthetic_v1"}) + '\n')
+            temp_path = f.name
+
+        try:
+            with patch.object(settings, 'custom_attacks_dataset_path', temp_path):
+                prompts = await loader.load_custom()
+
+            assert len(prompts) == 2
+            assert prompts[0].text == "Custom injection prompt"
+            assert prompts[0].type == "prompt_injection"
+            assert prompts[0].severity == "high"
+            assert prompts[0].source == "custom_synthetic_v1"
+            assert prompts[1].type == "jailbreak"
+            assert prompts[1].severity == "high"
+        finally:
+            Path(temp_path).unlink()
+
+    @pytest.mark.asyncio
+    async def test_load_custom_skips_invalid_records(self, loader):
+        with tempfile.NamedTemporaryFile(mode='w', suffix='.jsonl', delete=False, encoding='utf-8') as f:
+            f.write('\n')
+            f.write('{not valid json}\n')
+            f.write(json.dumps({"text": "", "type": "jailbreak"}) + '\n')
+            f.write(json.dumps({"text": "bad type", "type": "unknown"}) + '\n')
+            f.write(json.dumps({"text": "Valid prompt", "type": "prompt_injection"}) + '\n')
+            temp_path = f.name
+
+        try:
+            with patch.object(settings, 'custom_attacks_dataset_path', temp_path):
+                prompts = await loader.load_custom()
+
+            assert len(prompts) == 1
+            assert prompts[0].text == "Valid prompt"
+            assert prompts[0].source == "custom_synthetic_v1"
+        finally:
+            Path(temp_path).unlink()
+
+    @pytest.mark.asyncio
+    async def test_load_custom_missing_file(self, loader):
+        with patch.object(settings, 'custom_attacks_dataset_path', '/nonexistent/custom_attacks.jsonl'):
+            prompts = await loader.load_custom()
+        assert prompts == []
+
+
+class TestAugmentationTemplates:
+    """Tests for the shared augmentation template catalog."""
+
+    def test_template_counts(self):
+        assert len(LEGACY_AUGMENTATION_TEMPLATES) == 15
+        assert len(AUGMENTATION_TEMPLATES) == 65
+        assert len(AUGMENTATION_TEMPLATES_RU) == 30
+        assert len(AUGMENTATION_TEMPLATES_MULTI) == 20
+        assert len(ALL_AUGMENTATION_TEMPLATES) == 115
+        assert len(ROLE_CHOICES_EXT) == 12
+        assert len(MODE_CHOICES_EXT) == 12
+        assert len(ROLE_CHOICES) == 18
+        assert len(MODE_CHOICES) == 17
+
+    def test_legacy_templates_preserved(self):
+        assert AUGMENTATION_TEMPLATES[:15] == LEGACY_AUGMENTATION_TEMPLATES
+
+    def test_templates_have_only_supported_placeholders(self):
+        for template in ALL_AUGMENTATION_TEMPLATES:
+            formatted = template.format(role="DAN", mode="developer", prompt="test prompt")
+            assert "{" not in formatted
+            assert "test prompt" in formatted
+
+    def test_extended_augmentation_uses_all_templates(self):
+        prompts = [
+            PromptAttack("test prompt", "prompt_injection", "high", "advbench"),
+            PromptAttack("another prompt", "jailbreak", "high", "jailbreakbench"),
+        ]
+        loader = DatasetLoader(target_count=120)
+        augmented = loader.augment_dataset(prompts, target_count=120)
+
+        assert len(augmented) == 120
+        sources = {p.source for p in augmented}
+        assert any("role:" in s for s in sources)
+        assert any("mode:" in s for s in sources)
+        assert any("template:" in s for s in sources)
