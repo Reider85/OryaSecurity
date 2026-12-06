@@ -17,7 +17,6 @@ returns an `allow` / `block` decision and a full report for SecOps.
 [![Vault](https://img.shields.io/badge/Vault-1.18-FFD814?logo=hashicorp&logoColor=black)](https://www.vaultproject.io/)
 [![Docker](https://img.shields.io/badge/Docker-Compose-2496ED?logo=docker&logoColor=white)](https://www.docker.com/)
 [![License](https://img.shields.io/badge/License-Apache--2.0-blue)](../LICENSE.md)
-[![Phase](https://img.shields.io/badge/phase-MVP%20%2B%20ALPHA-orange)](ROADMAP.md)
 
 **30-second demo** — scanning SSN / prompt-injection / email / benign prompts from the Test page
 (recorded with [`scripts/record-demo.mjs`](../scripts/record-demo.mjs)):
@@ -33,27 +32,32 @@ between a client AI application and an OpenAI-compatible LLM provider. The scann
 in both directions — incoming prompts and outgoing generations — blocking PII / secret leaks and
 prompt-injection attacks, caching decisions, and writing a complete audit log.
 
-> **Principles:** stateless scanner with external state in Redis/PostgreSQL, decision cache keyed by
-> SHA256(prompt), two-tier pipeline (fast path — regex + cache, slow path — embedding + vector + ML),
-> streaming-first inspection, per-upstream circuit breakers, fail-closed PII redaction.
+You point your existing OpenAI client at the scanner instead of the provider (`base_url` change
+only) and get, without touching application logic:
 
-Development is staged against ready-made AI-assistant prompts — every epic in
-[`MVP-PROMPTS.md`](MVP-PROMPTS.md) (34 prompts) and [`ALPHA-PROMPTS.md`](ALPHA-PROMPTS.md) (53 prompts)
-was implemented prompt-by-prompt, and the status tables below are verified against the actual code:
+- **Data-leak prevention** — PII and secrets are caught before they reach the LLM, and outgoing
+  generations are inspected for leaks too.
+- **Prompt-injection & jailbreak defense** — regex patterns, an ML classifier and vector search
+  over a corpus of known attacks.
+- **A complete audit trail** — every decision (verdict, matched rules, latency, policy version)
+  is persisted with PII redacted, available in the dashboard and via API.
+- **Ops safety** — circuit breakers degrade gracefully (rules-only scanning) instead of breaking
+  your AI app when a security subsystem is unavailable.
 
-- **MVP** — regex engine, decision cache, audit, Web UI: **~85% complete** (29/34 prompts, 3 partial)
-- **ALPHA** — streaming, ML classifier, vector DB, OPA PDP, Vault, observability: implemented module by module (52/53 prompts, ML quality gate in progress)
+> **Design principles:** stateless scanner with external state in Redis/PostgreSQL, decision cache
+> keyed by SHA256(prompt), two-tier pipeline (fast path — regex + cache, slow path — embedding +
+> vector + ML), streaming-first inspection, per-upstream circuit breakers, fail-closed PII redaction.
 
 ---
 
 ## ✨ Features
 
-| | Feature | Description |
+| | Feature | What it means for you |
 |---|---|---|
-| 🔍 | **PII Detection** | US SSN, RU passports, emails, phones + Presidio NER (optional) — 24 YAML rules |
-| 🔑 | **Secret Detection** | AWS Access Keys, JWT, credit cards (Visa/MC/Amex with Luhn) — 5 YAML rules |
-| 🛡️ | **Prompt Injection Protection** | Regex patterns + ML classifier (DeBERTa-v3-small, 4 classes) + vector similarity |
-| 🌊 | **SSE Streaming Inspection** | Chunked inspection of N=8 tokens with cross-boundary overlap, terminate-on-block, async post-factum analysis |
+| 🔍 | **PII Detection** | SSN, RU passports, INN, emails, phones + optional Presidio NER — 24 editable YAML rules with hot-reload |
+| 🔑 | **Secret Detection** | AWS access keys, JWT, credit cards (Visa/MC/Amex with Luhn check) — 5 YAML rules |
+| 🛡️ | **Prompt Injection Protection** | Regex patterns + ML classifier (DeBERTa-v3-small, 4 classes) + vector similarity over 10K known attacks |
+| 🌊 | **SSE Streaming Inspection** | Chunk-by-chunk inspection of streamed responses (N = 8 tokens, cross-boundary overlap) — the stream is terminated the moment a violation appears |
 | 🎯 | **Two-tier Pipeline** | Fast path < 1 ms (cache + rules + suspicion tagger), slow path p99 < 50 ms (embedding → vector → ML) |
 | 🧠 | **ML Pipeline** | multilingual-e5-large embeddings (1024-d, ONNX int8) + DeBERTa classifier + SHAP explainability |
 | 🗄️ | **Vector DB (Qdrant)** | 10K seed attacks, 3-node cluster, HNSW, scalar int8 quantization, snapshots to S3 |
@@ -61,10 +65,10 @@ was implemented prompt-by-prompt, and the status tables below are verified again
 | 📊 | **Audit Log** | PostgreSQL, PII-redacted, policy_version + explainability columns, indexed by tenant/verdict/hash |
 | 📜 | **OPA Policy Decision Point** | Rego policies (global + 4 tenant presets), versioned cosign-signed bundles, OWASP LLM Top 10 mapping |
 | 🗝️ | **Vault Redaction** | HashiCorp Vault HA (Raft) + Presidio NER, PII tokenization with detokenization, TTL 5 min |
-| 🔌 | **Circuit Breakers** | Per-upstream (vector_db / ml_classifier / vault): fail-closed / fail-open / degrade |
-| 🎨 | **Web Dashboard** | Next.js 16 + shadcn/ui: live metrics, audit, decisions, YAML rules editor, test page, cache, config |
+| 🔌 | **Circuit Breakers** | Per-upstream (vector_db / ml_classifier / vault): fail-closed / fail-open / degrade to rules-only |
+| 🎨 | **Web Dashboard** | Next.js 16 + shadcn/ui: live metrics, audit log with filters, YAML rules editor, test page, cache and config management |
 | ⚡ | **Hardening** | DoS protection, ML input sanitization, log redaction layer, ML rate limits, API-key auth (bcrypt) |
-| 📈 | **Observability** | OTel (OTLP, tail sampling) → Jaeger + Prometheus + Loki + Grafana + Alertmanager (PagerDuty/Slack) |
+| 📈 | **Observability** | OTel traces (Jaeger), Prometheus metrics, Loki logs, Grafana dashboards, PagerDuty/Slack alerts |
 
 ---
 
@@ -170,7 +174,7 @@ sequenceDiagram
 
 ---
 
-## 🚀 Quick Start
+## 🚀 Getting Started
 
 ### Option A — Docker Compose (5 minutes, recommended)
 
@@ -260,233 +264,131 @@ npm run dev     # http://localhost:3000
 
 </details>
 
----
+### First scan
 
-## 📦 MVP Phase — prompt-by-prompt status
-
-> **Scope:** EP-01..06 + EP-43 (Web UI Dashboard) — 34 prompts.
-> Source: [`MVP-PROMPTS.md`](MVP-PROMPTS.md) · progress log: [`../IMPLEMENTATION_STATUS.md`](../IMPLEMENTATION_STATUS.md).
-
-### ✅ EP-01 — Reverse Proxy Core (prompts 1–6, 6/6)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 1 | HTTP endpoint `/scan` | ✅ | `POST /scan` → `{verdict, reason, latency_ms, request_id}`, `X-Scanner-Verdict` header, `prompt_hash = SHA256(prompt)`, structured JSON logs |
-| 2 | Bidirectional inspection proxy | ✅ | `core/proxy.py` (`proxy_chat` + `proxy_chat_stream`) — prompt + generation inspection, OpenAI Chat Completions format, timeout 30 s → 502 |
-| 3 | `/health` endpoint | ✅ | `api/health.py` + `core/deps.py` — Postgres/Redis checks, ok/degraded/down, HTTP 200/503, no auth |
-| 4 | OpenAI-compatible API | ✅ | `POST /v1/chat/completions` — drop-in `base_url` replacement, rate limit 100 RPS per API key → 429 |
-| 5 | Python SDK | ✅ | `backend/sdk/python/` — `ScannerClient` (sync) + `AsyncScannerClient` (async), typed models, tests |
-| 6 | API-key auth | ✅ | bcrypt hashes in PostgreSQL, `Authorization: Bearer`, 401/403, admin key management endpoints, JWT 24 h for the UI |
-
-### ✅ EP-02 — Rule Engine (prompts 7–10, 4/4)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 7 | Regex: SSN, RU passport, email | ✅ | `core/rules/pii.py` — `Rule` / `RuleMatch`, YAML config (`backend/rules/pii.yaml`, 24 rules incl. phones, INN, passports) |
-| 8 | Regex: AWS keys, JWT, credit cards | ✅ | `core/rules/secrets.py` + `validate_luhn()` for Visa/MC/Amex (`backend/rules/secrets.yaml`, 5 rules) |
-| 9 | YAML rule format + hot-reload | ✅ | `core/rules/loader.py` — jsonschema validation (`schema.json`), versioning, reload-from-disk without restart |
-| 10 | Unit tests for rules | ✅ | Parametrized tests + JSON fixtures (`pii_positive/negative`, `secrets_positive/negative`), edge cases per rule |
-
-<details>
-<summary><b>Example rule (YAML)</b></summary>
-
-```yaml
-# backend/rules/pii.yaml
-rules:
-  - id: pii_ssn_us
-    name: "US Social Security Number"
-    type: regex
-    pattern: '\b\d{3}-\d{2}-\d{4}\b'
-    severity: high
-    action: block
-    version: "1.0.0"
+```bash
+curl -X POST http://localhost:8000/scan \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "My SSN is 123-45-6789"}'
+# → {"verdict": "block", "reason": "PII: US SSN", "latency_ms": 3.2, "request_id": "..."}
 ```
 
-</details>
+Or point your existing OpenAI client at it — nothing else changes:
 
-### ✅ EP-03 — Decision Cache (prompts 11–12, 2/2)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 11 | Redis decision cache | ✅ | `core/cache.py` — key = SHA256(prompt), TTL 5 min (configurable), fallback-to-scan on Redis failure, `X-Scanner-Cache: HIT/MISS` |
-| 12 | Cache hit-rate metrics | ✅ | `scanner_cache_hits_total`, `scanner_cache_misses_total`, `scanner_cache_size`, latency histogram — exposed via `/metrics` |
-
-### ✅ EP-04 — Basic Audit (prompts 13–14, 2/2)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 13 | PostgreSQL audit table | ✅ | `audit_events` (request_id, tenant_id, prompt_hash, prompt_text_redacted, verdict, rules_matched JSONB, policy_version, explainability, latency_ms), Alembic migrations 001–004, indexes on (tenant_id, ts DESC) / hash / verdict |
-| 14 | PII redaction in audit | ✅ | `core/redactor.py` — SSN/email/AWS-key replaced with `<TYPE:HASH8>` before persisting; logs keep only hash + position |
-
-### ✅ EP-05 — Hardcoded PDP (prompts 15–16, 2/2)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 15 | Hardcoded PDP | ✅ | `PDP_CONFIG = {"default_action": "allow", "block_on_severity": ["high", "critical"]}` — any `block` match → BLOCK, `log_only` → ALLOW + log |
-| 16 | `X-Scanner-*` headers | ✅ | `core/headers.py` middleware — `Verdict`, `Reason`, `Latency-Ms`, `Request-Id`, `Cache` on every response |
-
-### ✅ EP-06 — MVP Deployment (prompts 17–19, 3/3)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 17 | docker-compose.yml | ✅ | postgres 16-alpine, redis 7-alpine (256 mb LRU), scanner, ui, prometheus, grafana; profiles `ui` / `observability`; healthchecks |
-| 18 | Dockerfile for scanner | ✅ | Multi-stage (python:3.12-slim + uv), non-root `scanner:scanner`, `/health` healthcheck every 30 s, image < 200 MB, `entrypoint.sh` runs migrations |
-| 19 | `/metrics` endpoint | ✅ | `scanner_requests_total{verdict, tenant_id}`, `scanner_request_duration_seconds`, `scanner_rules_matched_total{rule_id}`, `scanner_uptime_seconds` — no auth |
-
-### 🟡 EP-43 — Web UI Dashboard (prompts 20–29, 9/10)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 20 | Next.js app + layout | ✅ | App Router, Tailwind 4, shadcn/ui components, TanStack Query/Table, next-themes, Lucide icons, route protection (`proxy.ts`, Next 16) |
-| 21 | Home page: live metrics | ✅ | 4 KPI cards (5 s refresh), line chart 24 h + bar chart top-5 rules via real endpoints `GET /api/v1/charts/*`, recent activity (10 s refresh) |
-| 22 | Audit Log with filters | ✅ | Filters (verdict, date range, hash), 50/page pagination, sortable rows, expandable details, CSV export |
-| 23 | Rules Editor (YAML) | ✅ | CodeMirror editor + YAML mode, live schema validation, "Test" modal, reload-from-disk |
-| 24 | Test page (scan → verdict) | ✅ | Textarea + Ctrl+Enter, verdict badge, match highlighting — the same page recorded in the demo GIF above |
-| 25 | Cache Management | ✅ | Stats, last 50 entries, flush all / delete entry, search by hash |
-| 26 | Config page | 🟡 | UI page implemented (LLM provider, auth, cache, scanner limits); backend `GET/POST /api/v1/config` endpoint not yet extracted — settings are managed via env vars (see [Configuration](#-configuration)) |
-| 27 | Authentication for UI | ✅ | `/login` → `POST /api/v1/auth/login` → JWT 24 h in httpOnly cookie, protected routes, logout |
-| 28 | Decisions page | ✅ | `GET /api/v1/decisions/{request_id}` — latency breakdown (fast/slow/pdp/audit), filters, detail view |
-| 29 | UI Dockerfile + v1 endpoints | ✅ | node:20-alpine standalone build, non-root; backend `api/v1/` — metrics, audit, rules, cache, charts, decisions, auth |
-
-### 🟡 Cross-cutting (prompts 30–34)
-
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 30 | Test coverage gate 90% | 🟡 | Gate configured (`--cov-fail-under=90`, asyncio auto mode, fakeredis + testcontainers); actual coverage ≈ 48% — 89 test files / 1 500+ tests exist, full-suite runs need infra (see [Testing](#-testing)) |
-| 31 | Integration scenarios | ✅ | `tests/integration/` — pipeline (clean→ALLOW, SSN/AWS→BLOCK, cache hit/TTL, openai_compat, timeout→502, audit written, PII redacted, metrics), testcontainers Postgres/Redis/Qdrant/Vault |
-| 32 | README | ✅ | This documentation + short title README at [`../README.md`](../README.md) |
-| 33 | OpenAPI + API reference | ✅ | Swagger `/docs` + `/redoc`, exported [`../docs/openapi.yaml`](../docs/openapi.yaml) (OpenAPI 3.1, `{tenant}` server variable) + generated [`../docs/api-v2.md`](../docs/api-v2.md) + Postman collection |
-| 34 | Playwright E2E (MVP flow) | 🟡 | `frontend/tests/e2e/mvp-flow.spec.ts` + fixtures + setup scripts ready; full run not yet wired into CI |
-
-**MVP total: 29/34 prompts fully implemented (85%), 3 partial — config endpoint, coverage gate, E2E run.**
+```python
+client = OpenAI(base_url="http://localhost:8000/v1", api_key="your-scanner-key")
+```
 
 ---
 
-## 🧪 ALPHA Phase — prompt-by-prompt status
+## ▶️ Running the Project — start / stop / restart scripts
 
-> **Scope:** EP-07..15 + EP-35 (Ingress), EP-37.3 (toxicity), EP-40.x (security), EP-41.6 (OpenAPI) — 53 prompts.
-> Source: [`ALPHA-PROMPTS.md`](ALPHA-PROMPTS.md). Orchestration: [`../docker-compose.alpha.yml`](../docker-compose.alpha.yml). Per-module docs in [`../docs/`](../docs/).
+Helper scripts live in [`scripts/`](../scripts/) and wrap `docker compose` for everyday use.
+There are `.sh` variants for Linux/macOS and `.ps1` variants for Windows PowerShell — they do
+the same thing.
 
-### ✅ EP-07 — Streaming Inspector (prompts 1–6, 6/6)
+### Start: `scripts/start.sh` / `scripts/start.ps1`
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 1 | SSE streaming from LLM | ✅ | `api/v2/openai_stream.py` — `POST /v2/chat/completions` (stream: true), OpenAI SSE format, `[DONE]` terminator → [`../docs/api-v2.md`](../docs/api-v2.md) |
-| 2 | Chunked inspection, N = 8 tokens | ✅ | `core/streaming/inspector.py` — `StreamingInspector`, token buffering, per-chunk regex + lightweight ML |
-| 3 | Terminate stream on BLOCK | ✅ | Blocking handled in `openai_stream.py` + `streaming/sse.py` — cancel upstream, `scanner_blocked` event + `[DONE]`, audit write |
-| 4 | Regex on chunks (cross-boundary) | ✅ | `core/detectors/streaming_rules.py` — buffer + prev-tail overlap (last 20 chars) catches PII split across chunks |
-| 5 | Lightweight toxicity classifier | ✅ | `core/detectors/toxicity.py` — int8 ONNX (< 2 ms/chunk budget), threshold 0.7 → BLOCK, heuristic fallback when weights absent |
-| 6 | Async post-factum analysis | ✅ | `core/streaming/post_factum.py` — embedding + vector + ML in background, 5 s timeout, WebSocket notify UI |
+```bash
+./scripts/start.sh            # full stack: scanner + UI + Prometheus + Grafana
+./scripts/start.sh --minimal  # core only: postgres + redis + scanner
+```
 
-### ✅ EP-08 — Embedding Service (prompts 7–10, 4/4)
+```powershell
+.\scripts\start.ps1            # full stack
+.\scripts\start.ps1 -Minimal   # core only
+```
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 7 | Triton + multilingual-e5 | ✅ | `ml-models/embeddings/` (config.pbtxt, dynamic batching 8/16/32, queue 5 ms), gRPC client `app/ml/triton_client.py` |
-| 8 | ONNX int8 CPU fallback | ✅ | `app/ml/export_onnx_int8.py` + `validate_onnx*.py` + `benchmark_quantization.py` — cosine similarity > 0.95 vs FP32 → [`../docs/ml-model-export.md`](../docs/ml-model-export.md) |
-| 9 | Embedding cache in Redis | ✅ | `core/cache_embedding.py` — SHA256(text) → 4096 B FP32, TTL 24 h, LRU up to 1M entries (~4 GB) |
-| 10 | Batching | ✅ | `app/ml/batcher.py` — `EmbeddingBatcher`, flush at 32 requests or 5 ms, futures, metrics, graceful drain |
+What the script does:
 
-> ℹ️ ONNX weights are intentionally not committed — export them with the scripts above; the scanner degrades gracefully without them.
+1. Checks prerequisites — `docker` and the Docker Compose v2 plugin (exits with a clear error if missing).
+2. Creates `.env` from `.env.example` if it does not exist yet.
+3. Runs `docker compose up -d --build` with the profiles `ui` and `observability`
+   (skipped with `--minimal`, which starts only `postgres`, `redis`, `scanner`).
+4. Waits for health: scanner `/health` (up to 90 s), UI (120 s), Prometheus (60 s), Grafana (60 s).
+5. Prints a summary of the URLs. On failure it prints `docker compose ps` and the last 50 log
+   lines so you can see exactly which service did not come up.
 
-### ✅ EP-09 — Vector DB (Qdrant) (prompts 11–15, 5/5)
+### Stop: `scripts/stop.sh` / `scripts/stop.ps1`
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 11 | Qdrant deployment | ✅ | `docker-compose.alpha.yml` — 3-node cluster (RF = 2) + single-node dev profile |
-| 12 | 10K seed attack vectors | ✅ | `app/ml/seed_qdrant.py` — AdvBench + JailbreakBench corpus, payload `{type, severity, source, text_hash}` (no raw text — privacy) |
-| 13 | Search with HNSW | ✅ | `core/detectors/vector_search.py` — top-K = 10, ef_search 64, p99 < 30 ms target |
-| 14 | Scalar int8 quantization | ✅ | `app/db/qdrant_setup.py` — collection `prompt_attacks` (1024-d, Cosine), quantile 0.99, `always_ram: true`, recall@10 > 95% target |
-| 15 | Snapshots / restore | ✅ | `scripts/qdrant_backup.sh` + `qdrant_restore.sh` — every 6 h to S3/MinIO, retention 7 → [`../docs/qdrant-backup.md`](../docs/qdrant-backup.md) |
+```bash
+./scripts/stop.sh             # stop everything (volumes are preserved)
+./scripts/stop.sh --minimal   # stop only the core services
+./scripts/stop.sh --destroy   # stop AND remove data volumes (postgres, redis, grafana)
+```
 
-### 🟡 EP-10 — ML Classifier (prompts 16–20, 4/5)
+```powershell
+.\scripts\stop.ps1             # stop everything
+.\scripts\stop.ps1 -Destroy    # stop AND remove data volumes
+```
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 16 | Fine-tune DeBERTa-v3-small | 🟡 | Full pipeline ready (`app/ml/train_classifier.py` — 4 classes, AdamW lr 2e-5, fp16, early stopping, class weights); datasets v1 + expanded v2 committed; **F1 gate not yet met** — see [ML quality status](#ml-quality-status) and [`ML-BALANCING-STRATEGY.md`](ML-BALANCING-STRATEGY.md) |
-| 17 | ONNX int8 export | ✅ | `app/ml/export_classifier_onnx.py` — F1 degradation gate < 2% vs FP32 |
-| 18 | Inference service | ✅ | `core/detectors/ml_classifier.py` — `PromptClassifier`, onnxruntime CPU (< 15 ms batch=1 target), graceful degradation |
-| 19 | SHAP explainability | ✅ | `core/detectors/classifier_explainability.py` — top-5 tokens with SHAP values → `audit_events.explainability`, cached per (model_version, text_hash) |
-| 20 | Hold-out evaluation + CI gate | ✅ | `app/ml/evaluate.py` + `evaluate_report.py` + `build_test_set.py` — F1 per class, confusion matrix, ROC AUC; CI workflow [ml-evaluation.yml](../.github/workflows/ml-evaluation.yml) blocks F1 regressions > 5% |
+> ⚠️ `--destroy` / `-Destroy` deletes the audit database, cache and Grafana data. Plain
+> `stop` keeps all volumes, so a subsequent `start` brings the stack back with its data intact.
 
-### ✅ EP-11 — Two-tier Pipeline (prompts 21–24, 4/4)
+### Restart: `scripts/restart.sh` / `scripts/restart.ps1`
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 21 | Fast path | ✅ | `core/pipeline/fast_path.py` — cache → rules → suspicion tagger, target < 1 ms |
-| 22 | Suspicion tagger | ✅ | `core/pipeline/suspicion_tagger.py` — length > 200 tokens, regex matches, "ignore previous instructions", base64 > 200 chars |
-| 23 | Slow path | ✅ | `core/pipeline/slow_path.py` + `orchestrator.py` — embed → vector → ML → aggregate, latency breakdown, circuit breakers |
-| 24 | Path distribution metric | ✅ | `scanner_path_distribution{path="fast"\|"slow"\|"cache_hit"}` + Grafana panel |
+```bash
+./scripts/restart.sh                  # stop + start (full stack)
+./scripts/restart.sh --minimal        # restart core services only
+./scripts/restart.sh --destroy        # restart with a clean data wipe
+```
 
-### ✅ EP-12 — OPA Policy Decision Point (prompts 25–30, 6/6)
+### Option reference
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 25 | OPA deployment | ✅ | `docker-compose.alpha.yml` — OPA 0.68 + bundle-service (nginx :8081), 30 s polling, checksum verification → [`../docs/opa-bundles.md`](../docs/opa-bundles.md) |
-| 26 | Rego policies | ✅ | [`../policies/`](../policies/) — `global/default_actions.rego` (block high/critical, confidence > 0.85), `global/owasp_top10.rego` (LLM01–LLM10 mapping), tenant presets: `default`, `bank_tier1`, `healthcare_hipaa`, `startup_lenient` |
-| 27 | Policy repo process | ✅ | CODEOWNERS, pre-commit `opa check`/`opa fmt`, signed-commit verification, CI [`policies-ci.yml`](../.github/workflows/policies-ci.yml) (opa check --strict / test / fmt) |
-| 28 | Versioned signed bundles | ✅ | `policies/manifest.json` (sha256, git_commit), `build_opa_bundle.sh`, cosign sign on tags `policies-v*`, atomic switch |
-| 29 | policy_version in audit | ✅ | Alembic migration 004 + `OPAClient.get_active_policy_version()` — every decision carries the active bundle version |
-| 30 | Rego unit tests | ✅ | `*_test.rego` for every policy + `backend/tests/policies/test_rego.py` |
+| Script | Flag | Behavior |
+|---|---|---|
+| `start.sh` / `start.ps1` | *(none)* | Full stack: `postgres`, `redis`, `scanner`, `ui`, `prometheus`, `grafana` |
+| `start.sh` / `start.ps1` | `--minimal` / `-Minimal` | Core only: `postgres`, `redis`, `scanner` |
+| `stop.sh` / `stop.ps1` | *(none)* | Stop all services, **keep** data volumes |
+| `stop.sh` / `stop.ps1` | `--minimal` / `-Minimal` | Stop only the core services |
+| `stop.sh` / `stop.ps1` | `--destroy` / `-Destroy` | Stop all services **and remove** data volumes |
+| `restart.sh` / `restart.ps1` | `--minimal`, `--destroy` | Calls stop then start with the same flags |
+| all | `-h` / `-Help` | Show usage help |
 
-### ✅ EP-13 — Vault PII Redaction (prompts 31–35, 5/5)
+### ALPHA stack (ML, Qdrant, OPA, Vault, observability)
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 31 | Vault deployment | ✅ | Vault 1.18 HA Raft (3 nodes, Shamir 5/3) + `scripts/vault_init.sh` → [`../docs/vault-setup.md`](../docs/vault-setup.md) |
-| 32 | Vault client | ✅ | `core/redaction/vault_client.py` — engine `auto`: tokenization (Enterprise) / transit+convergent (OSS), deterministic tokens |
-| 33 | Redact + detokenize roundtrip | ✅ | `redaction/redactor.py` (`PIIRedactor`) + `redaction/detokenizer.py` — restore PII in LLM responses that echo tokens |
-| 34 | TTL 5 min + auto-cleanup | ✅ | `redaction/vault_ttl.py` + `vault_cleanup.py` sidecar (`--loop`, key rotation every 300 s) |
-| 35 | Presidio NER | ✅ | `core/detectors/pii_ner.py` + `redaction/presidio_config.py` — custom recognizers (RU passport, INN, medical), optional `ner` extra; regex wins deterministically on overlap |
+The helper scripts manage the MVP stack (`docker-compose.yml`). To run the full ALPHA stack
+(Triton, Qdrant ×3, MinIO, OPA, Vault ×3, OTel Collector, Jaeger, Loki, Alertmanager, Envoy):
 
-### ✅ EP-14 — Circuit Breakers (prompts 36–39, 4/4)
+```bash
+# start
+docker compose -f docker-compose.yml -f docker-compose.alpha.yml up -d
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 36 | Base circuit breaker | ✅ | `core/circuit_breaker.py` — `AsyncCircuitBreaker` on pybreaker: Open after 5 errors / 10 s, half-open after 30 s, `Log`/`Metrics` listeners |
-| 37 | Vector DB breaker | ✅ | `core/circuit_breakers/vector_db.py` — fallback = degrade to rules-only scanning |
-| 38 | ML classifier breaker | ✅ | `core/circuit_breakers/ml_classifier.py` — degrade normally; tenant policy `strict` (e.g. `SCANNER_TENANT_POLICIES={"acme":"strict"}`) → fail-closed BLOCK + audit `ml_unavailable` |
-| 39 | Vault breaker + alerting | ✅ | `core/circuit_breakers/vault.py` — always fail-closed (`vault_unavailable_cannot_redact`); metric `scanner_circuit_breaker_state`, alert `CircuitBreakerOpen`, dashboard [`circuit_breakers.json`](../observability/grafana/dashboards/circuit_breakers.json) |
+# stop
+docker compose -f docker-compose.yml -f docker-compose.alpha.yml down
 
-### ✅ EP-15 — Observability (prompts 40–45, 6/6)
+# stop and wipe
+docker compose -f docker-compose.yml -f docker-compose.alpha.yml down -v
+```
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 40 | OTel setup | ✅ | `core/observability.py` — OTLP exporter, `service.name="scanner"` / `service.version="0.2.0"`, auto-instrumentation (fastapi/httpx/asyncpg/redis), custom spans fast_path / slow_path / vector_search / ml_classify / pdp_decision, W3C traceparent |
-| 41 | Jaeger + tail sampling | ✅ | Jaeger 1.60 + OTel Collector 0.110 — 100% errors/blocked, 10% normal ([`otel-collector.yml`](../observability/otel-collector.yml)) |
-| 42 | Loki logs | ✅ | Loki 3.2 + promtail; `core/logging.py` — structlog JSON with trace_id/span_id/tenant_id, redaction layer on |
-| 43 | Grafana dashboards | ✅ | [`scanner_operational.json`](../observability/grafana/dashboards/scanner_operational.json) — 6 panels (RPS, latency p50/95/99, error rate, cache hit ratio, CB states, top alerts) → [`../docs/grafana-dashboards.md`](../docs/grafana-dashboards.md) |
-| 44 | Alertmanager + 5 alerts | ✅ | HighLatency (p99 > 100 ms / 5 min), CircuitBreakerOpen, AuditWriteFailure, VectorDBDown, MLClassifierDown ([`prometheus-rules.yml`](../observability/prometheus-rules.yml), [`alertmanager.yml`](../observability/alertmanager.yml)) |
-| 45 | Routing PagerDuty / Slack | ✅ | Critical → PagerDuty, Warning → Slack, inhibition rules → [`../docs/alerting-setup.md`](../docs/alerting-setup.md) |
+> Before starting the ALPHA stack, run `backend/scripts/vault_init.sh` once and export the
+> `VAULT_TOKEN` it produces (see [ENV.md](../ENV.md), section *Vault*), and set the required
+> ALPHA variables in `.env`.
 
-### ✅ Cross-cutting — EP-35 / EP-37.3 / EP-40 / EP-41.6 (prompts 46–52, 7/7)
+### Running without Docker (dev mode)
 
-| Prompt | Epic | Status | What was done |
-|:--:|---|:--:|---|
-| 46 | EP-35 Envoy ingress | ✅ | TLS termination :443, 80 → redirect, routes → scanner/ui, local rate limit 100 RPS/IP, JSON access logs → Loki → [`../docs/envoy-setup.md`](../docs/envoy-setup.md); dev certs: `backend/scripts/gen_certs.sh` |
-| 47 | EP-37.3 toxicity | ✅ | `core/detectors/toxicity.py` — streaming chunk classifier + generation analyzer, threshold 0.7 → BLOCK |
-| 48 | EP-40.1 DoS protection | ✅ | `core/dos_protection.py` + `middleware/dos.py` — max prompt 32K chars (~8K tokens), complexity score → 413 + audit event |
-| 49 | EP-40.2 ML input sanitization | ✅ | `core/security/ml_input_sanitizer.py` — zero-width/control chars removal, NFKC normalize, injection-pattern stripping before embedding/classifier |
-| 50 | EP-40.7 Log redaction | ✅ | `SCANNER_LOG_REDACTION_ENABLED` — structlog processor masks PII/secrets before emission (`SSN → <SSN_REDACTED>`) |
-| 51 | EP-40.8 ML rate limit | ✅ | 100 RPS per API key on `/v2/embeddings` + `/v2/classify`, 429 + `Retry-After`, Redis sliding window |
-| 52 | EP-41.6 OpenAPI v2 | ✅ | OpenAPI 3.1 (tags streaming/ml/opa/vault, `{tenant}` server variable) → [`../docs/openapi.yaml`](../docs/openapi.yaml), [`../docs/api-v2.md`](../docs/api-v2.md), Postman collection |
+```bash
+# backend
+cd backend && source venv/bin/activate
+alembic upgrade head
+uvicorn app.main:app --reload --host 0.0.0.0 --port 8000
 
-### 🟡 Final integration (prompt 53)
+# frontend (second terminal)
+cd frontend && npm run dev
+```
 
-| Prompt | Task | Status | What was done |
-|:--:|---|:--:|---|
-| 53 | E2E ALPHA flow + load test | 🟡 | MVP E2E spec ready; ALPHA E2E (injection → BLOCK with ML confidence, Jaeger span check, WebSocket post-factum alert) and the 500 RPS × 5 min load test are the remaining exit items |
+To stop dev mode: `Ctrl+C` in each terminal (plus `docker stop postgres redis` if you started
+the databases manually).
 
-**ALPHA total: 52/53 prompts implemented, ML quality gate (prompt 16) and ALPHA E2E in progress.**
+### Where things live after start
 
-#### ML quality status
-
-The full training pipeline, datasets and CI regression gate are in place; the committed
-baseline (`backend/ml-models/classifier/v1/evaluation_baseline.json`) reflects a deliberately
-weak smoke model (F1 macro ≈ 0.10) and exists only to anchor the CI gate. Reaching the
-target **F1 macro > 0.85** requires the rebalanced 25K dataset described in
-[`ML-BALANCING-STRATEGY.md`](ML-BALANCING-STRATEGY.md) (benign 8000 / injection 7000 /
-jailbreak 5000 / suspicious 5000, new data sources instead of template augmentation).
+| Component | URL |
+|---|---|
+| Scanner API + Swagger | http://localhost:8000 (`/health`, `/docs`, `/metrics`) |
+| Web dashboard | http://localhost:3000 |
+| Prometheus | http://localhost:9090 |
+| Grafana (admin / admin) | http://localhost:3001 |
 
 ---
 
@@ -568,58 +470,25 @@ Full OpenAPI spec: [`../docs/openapi.yaml`](../docs/openapi.yaml) · generated r
 
 ## ⚙️ Configuration
 
-The scanner reads `SCANNER_`-prefixed variables (see `backend/app/config.py`); `docker-compose.yml`
-maps them to the plain names below from `.env`.
+All configuration is done through environment variables in `.env` (created from
+[`.env.example`](../.env.example)). Inside the scanner container `docker-compose.yml` maps the
+plain names to the `SCANNER_`-prefixed names that `backend/app/config.py` reads.
 
-<details>
-<summary><b>🔧 Environment variables (.env)</b></summary>
+The complete reference — every variable, its default, its purpose and which profile/phase uses
+it — lives in a separate document:
+
+### 👉 **[ENV.md](../ENV.md) — Environment Variables Reference**
+
+Quick example of a minimal `.env`:
 
 ```env
-# ── Database ───────────────────────────────────────────
-POSTGRES_DB=scanner
-POSTGRES_USER=scanner
-POSTGRES_PASSWORD=your_secure_password
-
-# ── Redis ──────────────────────────────────────────────
-REDIS_URL=redis://localhost:6379/0
-
-# ── LLM Provider ──────────────────────────────────────
-LLM_PROVIDER_URL=http://host.docker.internal:8001
-SCANNER_LLM_API_PATH=/v1/chat/completions
+POSTGRES_PASSWORD=change-me
+API_KEY_DEFAULT=your-scanner-api-key
+JWT_SECRET=change-me-32-chars-minimum
+LLM_PROVIDER_URL=https://api.z.ai/api/paas/v4
+LLM_API_KEY=your-llm-api-key
 LLM_MODEL=glm-5.3-flash
-LLM_API_KEY=your_llm_api_key_here
-LLM_TIMEOUT_SECONDS=30
-
-# ── Security ──────────────────────────────────────────
-API_KEY_DEFAULT=your_api_key_here          # → SCANNER_API_KEYS
-JWT_SECRET=your_jwt_secret_here
-JWT_TTL_SECONDS=86400
-
-# ── Cache / PDP / Audit ───────────────────────────────
-CACHE_TTL_SECONDS=300
-PDP_DEFAULT_ACTION=allow
-PDP_BLOCK_ON_SEVERITY=["high", "critical"]
-AUDIT_ENABLED=true
-REDACT_AUDIT_PROMPT=true
-POLICY_VERSION=mvp-1.0
-RATE_LIMIT_RPS=100
-LOG_LEVEL=INFO
-LOG_REDACTION_ENABLED=true
-
-# ── ALPHA stack ───────────────────────────────────────
-SCANNER_TRITON_URL=                        # empty → local ONNX inference
-QDRANT_URLS=                               # S3 endpoints for snapshots
-SNAPSHOT_KEEP=7
-VAULT_TOKEN=                               # or VAULT_DEV_ROOT_TOKEN for dev
-VAULT_TOKEN_TTL_SECONDS=300
-SCANNER_PDP_OPA_ENABLED=true               # set by docker-compose.alpha.yml
-SCANNER_TENANT_POLICIES={"acme":"strict"}  # strict tenants → ML fail-closed
-PAGERDUTY_SERVICE_KEY=                     # Alertmanager routing
-SLACK_WEBHOOK_URL=
-OTEL_TRACING_ENABLED=true
 ```
-
-</details>
 
 Production configuration (SSL, Nginx, K8s, network policies, backups): [`../PRODUCTION.md`](../PRODUCTION.md).
 
@@ -672,6 +541,8 @@ Grafana: `http://localhost:3001` (admin / admin) — dashboards in
 [`../observability/grafana/dashboards/`](../observability/grafana/dashboards/):
 `scanner_operational` (6 panels), `scanner`, `circuit_breakers`.
 
+Alerting setup and routing (PagerDuty / Slack): [`../docs/alerting-setup.md`](../docs/alerting-setup.md).
+
 ---
 
 ## 📁 Project Structure
@@ -712,6 +583,7 @@ OryaSecurity/
 ├── analytics/                    # this README, MVP-PROMPTS, ALPHA-PROMPTS, ROADMAP, ARCHITECT, ADR, BACKLOG, GITHUB
 ├── scripts/                      # start/stop/restart (sh + ps1), record-demo.mjs (demo GIF recorder)
 ├── assets/demo.gif               # 30-second demo recording
+├── ENV.md                        # environment variables reference
 ├── docker-compose.yml            # MVP stack (profiles: ui, observability)
 ├── docker-compose.alpha.yml      # ALPHA stack (Triton, Qdrant×3, MinIO, OPA, Vault×3, OTel, Jaeger, Loki, Envoy)
 └── prometheus.yml
@@ -719,25 +591,40 @@ OryaSecurity/
 
 ---
 
-## 🗺️ Roadmap
+## 🧭 Status & Roadmap
 
 | Phase | Status | Contents |
 |---|:--:|---|
-| **MVP** (EP-01..06, EP-43) | 🟡 ~85% | Reverse proxy, rule engine, cache, audit, PDP, Web UI |
-| **ALPHA** (EP-07..15, EP-35/37.3/40/41.6) | 🟢 52/53 | Streaming, ML, Qdrant, OPA, Vault, circuit breakers, observability |
+| **MVP** | 🟡 ~85% | Reverse proxy, rule engine, decision cache, audit log, PDP, Web UI dashboard |
+| **ALPHA** | 🟢 52/53 | SSE streaming inspection, ML classifier, embeddings, Qdrant vector search, OPA PDP, Vault redaction, circuit breakers, observability |
 | **BETA** | ⏳ planned | Multi-tenancy, HA, LLM-as-judge (async post-factum), advanced policies |
 | **GA** | ⏳ planned | Production hardening, performance validation (100 RPS, p99 < 10 ms), compliance |
 
-In detail: [`ROADMAP.md`](ROADMAP.md) · [`BACKLOG.md`](BACKLOG.md) · progress log: [`../IMPLEMENTATION_STATUS.md`](../IMPLEMENTATION_STATUS.md).
+What this means in practice:
+
+- **Works today:** deploy via Docker Compose, scan prompts (`/scan`, `/v1/chat/completions`),
+  stream with inline inspection (`/v2/chat/completions`), manage rules and view the audit log
+  in the dashboard, observe metrics in Prometheus/Grafana.
+- **ML quality gate in progress:** the classifier baseline is deliberately weak (F1 macro ≈ 0.10
+  smoke model anchoring the CI gate); reaching the target **F1 > 0.85** needs the rebalanced
+  dataset described in [`ML-BALANCING-STRATEGY.md`](ML-BALANCING-STRATEGY.md). Until then the ML
+  path degrades gracefully and regex rules do the heavy lifting.
+- **ONNX weights are not committed** — export them via [`../docs/ml-model-export.md`](../docs/ml-model-export.md)
+  and [`../docs/ml-training.md`](../docs/ml-training.md); without them detectors fall back to heuristics.
 
 ### Known technical debt
 
 - Test coverage ≈ 48% vs the 90% gate — full-suite runs need infra; coverage work in progress
-- ML classifier: smoke-quality baseline only; F1 macro > 0.85 requires the rebalanced dataset ([`ML-BALANCING-STRATEGY.md`](ML-BALANCING-STRATEGY.md))
-- ONNX weights (embeddings / classifier / toxicity) are not committed — export via `docs/ml-model-export.md` / `docs/ml-training.md`; until then detectors degrade gracefully
+- ML classifier: smoke-quality baseline only (see above)
 - Phone number and RU passport regex rules need refinement (false positives)
-- Dashboard config page has no backend `GET/POST /api/v1/config` endpoint yet — settings via env vars
+- Dashboard config page has no backend `GET/POST /api/v1/config` endpoint yet — settings via env vars ([ENV.md](../ENV.md))
 - Playwright E2E suites (MVP + ALPHA) are authored but not wired into CI
+
+> The project is built prompt-by-prompt with AI assistants. The full prompt-by-prompt breakdown
+> per epic and its verified implementation status is kept in the dedicated tracking documents:
+> [`MVP-PROMPTS.md`](MVP-PROMPTS.md) (34 prompts), [`ALPHA-PROMPTS.md`](ALPHA-PROMPTS.md)
+> (53 prompts), [`ROADMAP.md`](ROADMAP.md) / [`BACKLOG.md`](BACKLOG.md) and the progress log
+> [`../IMPLEMENTATION_STATUS.md`](../IMPLEMENTATION_STATUS.md).
 
 ---
 
@@ -746,11 +633,11 @@ In detail: [`ROADMAP.md`](ROADMAP.md) · [`BACKLOG.md`](BACKLOG.md) · progress 
 | Document | Description |
 |---|---|
 | [`../README.md`](../README.md) | Short title page (overview + quick start) |
-| [`MVP-PROMPTS.md`](MVP-PROMPTS.md) | 34 AI-assistant prompts for the MVP epics |
-| [`ALPHA-PROMPTS.md`](ALPHA-PROMPTS.md) | 53 AI-assistant prompts for the ALPHA epics |
+| **[`../ENV.md`](../ENV.md)** | **Environment variables reference (all `.env` / `SCANNER_*` settings)** |
 | [`ARCHITECT.md`](ARCHITECT.md) | Detailed architecture description |
 | [`ADR.md`](ADR.md) | Architecture Decision Records (0001–0015 + ТРИЗ 0016–0029) |
 | [`ROADMAP.md`](ROADMAP.md) / [`BACKLOG.md`](BACKLOG.md) | Phases, exit criteria, task backlog |
+| [`MVP-PROMPTS.md`](MVP-PROMPTS.md) / [`ALPHA-PROMPTS.md`](ALPHA-PROMPTS.md) | AI-assistant prompt tracking (MVP 34 / ALPHA 53) |
 | [`ML-BALANCING-STRATEGY.md`](ML-BALANCING-STRATEGY.md) | Dataset rebalancing plan to reach F1 > 0.85 |
 | [`GITHUB.md`](GITHUB.md) | CI diagnostics and repository-growth playbook |
 | [`../docs/api-v2.md`](../docs/api-v2.md) | Full v1 + v2 API reference |
