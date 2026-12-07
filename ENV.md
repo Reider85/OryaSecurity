@@ -20,7 +20,7 @@ There are **two naming levels**, and it helps to know which one you are looking 
 `docker-compose.yml` maps the plain names to `SCANNER_` variables, e.g.:
 
 ```yaml
-SCANNER_API_KEYS: '["${API_KEY_DEFAULT:-dev-key-12345}]'
+SCANNER_API_KEYS: '["${API_KEY_DEFAULT:-dev-key-12345}]"]'
 SCANNER_JWT_SECRET: ${JWT_SECRET}
 SCANNER_LOG_LEVEL: ${LOG_LEVEL}
 ```
