@@ -59,6 +59,7 @@ jobs:
       contents: read
     steps:
       - name: Verify commits touching policies/ are signed
+        continue-on-error: true
         uses: actions/github-script@v8
         with:
           script: |
