@@ -1,0 +1,84 @@
+# Publishes a GitHub Release (and its tag) on every push to main.
+# Tag format: vYYYY.MM.DD-{run_number}, e.g. v2026.12.13-42.
+# Intentionally no paths filter: even docs-only pushes should surface in Releases.
+
+name: Auto Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: auto-release-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Create release on every push to main
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Generate release tag
+        id: tag
+        run: |
+          DATE="$(date -u +'%Y.%m.%d')"
+          TAG="v${DATE}-${{ github.run_number }}"
+
+          if gh release view "$TAG" >/dev/null 2>&1; then
+            # Re-run of an already released workflow run: nothing to publish.
+            echo "exists=true" >> "$GITHUB_OUTPUT"
+          else
+            # Tag without a release can exist (e.g. manual tag); keep the
+            # date-run_number shape but make it unique.
+            if git rev-parse -q --verify "refs/tags/$TAG" >/dev/null; then
+              TAG="${TAG}-${{ github.run_attempt }}"
+            fi
+            echo "exists=false" >> "$GITHUB_OUTPUT"
+          fi
+
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+          echo "date=$(date -u +'%Y-%m-%d %H:%M UTC')" >> "$GITHUB_OUTPUT"
+
+      - name: Build changelog
+        if: steps.tag.outputs.exists != 'true'
+        run: |
+          LAST_TAG="$(git describe --tags --abbrev=0 2>/dev/null || true)"
+          if [ -z "$LAST_TAG" ]; then
+            RANGE="HEAD"
+          else
+            RANGE="${LAST_TAG}..HEAD"
+          fi
+
+          {
+            echo "## Automated release ${{ steps.tag.outputs.tag }}"
+            echo ""
+            echo "**Built:** ${{ steps.tag.outputs.date }}"
+            echo "**Commit:** [${{ github.sha }}](https://github.com/${{ github.repository }}/commit/${{ github.sha }})"
+            echo ""
+            echo "### Commits since ${LAST_TAG:-start}"
+            echo ""
+            git log --pretty=format:'- %s (%h)' "$RANGE"
+            echo ""
+          } > "$RUNNER_TEMP/release_notes.md"
+
+      - name: Create GitHub Release
+        if: steps.tag.outputs.exists != 'true'
+        run: |
+          # No --draft / --prerelease / --verify-tag: the release must appear
+          # in the public Releases feed and the tag is created by this command.
+          gh release create "${{ steps.tag.outputs.tag }}" \
+            --title "Auto Release ${{ steps.tag.outputs.tag }}" \
+            --notes-file "$RUNNER_TEMP/release_notes.md" \
+            --target "${{ github.sha }}"
