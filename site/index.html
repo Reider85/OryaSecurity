@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OryaSecurity — The security layer for your LLM traffic</title>
+  <meta name="description" content="Open-source, self-hosted inline security proxy for OpenAI-compatible LLM traffic. Blocks PII leaks, secrets, prompt injection and jailbreaks — with a full audit trail, OPA policies and a SecOps dashboard.">
+  <meta name="theme-color" content="#0b1120">
+  <link rel="canonical" href="https://reider85.github.io/OryaSecurity/">
+  <link rel="icon" href="favicon.ico">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="OryaSecurity">
+  <meta property="og:title" content="OryaSecurity — The security layer for your LLM traffic">
+  <meta property="og:description" content="Drop-in, open-source, self-hosted security gateway for OpenAI-compatible LLM traffic. PII & secrets, prompt injection, streaming-safe enforcement, audit trail.">
+  <meta property="og:url" content="https://reider85.github.io/OryaSecurity/">
+  <meta property="og:image" content="https://raw.githubusercontent.com/Reider85/OryaSecurity/main/assets/demo.gif">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="OryaSecurity — The security layer for your LLM traffic">
+  <meta name="twitter:description" content="Drop-in, open-source, self-hosted security gateway for OpenAI-compatible LLM traffic.">
+  <meta name="twitter:image" content="https://raw.githubusercontent.com/Reider85/OryaSecurity/main/assets/demo.gif">
+
+  <script>
+    (function () {
+      try {
+        var theme = localStorage.getItem('orya-theme');
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.setAttribute('data-theme', theme);
+        }
+      } catch (e) {}
+    })();
+  </script>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="OryaSecurity home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 2.5 4.5 5.5v5.7c0 4.6 3.1 8.6 7.5 10.3 4.4-1.7 7.5-5.7 7.5-10.3V5.5L12 2.5Z"/>
+            <path d="m9 12 2 2 4-4.5"/>
+          </svg>
+        </span>
+        <span>OryaSecurity</span>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#demo">Demo</a>
+        <a href="#quick-start">Quick Start</a>
+        <a href="https://github.com/Reider85/OryaSecurity/tree/main/docs" target="_blank" rel="noopener">Docs</a>
+      </nav>
+
+      <div class="header-actions">
+        <button class="icon-btn theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
+          <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11Z"/>
+          </svg>
+        </button>
+        <a class="btn btn-primary btn-sm" href="https://github.com/Reider85/OryaSecurity" data-star-link>
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor" aria-hidden="true">
+            <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/>
+          </svg>
+          <span>Star on GitHub</span>
+          <span class="star-pill" data-stars aria-hidden="true">—</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="top">
+      <div class="hero-glow" aria-hidden="true"></div>
+      <div class="container hero-inner">
+        <p class="eyebrow">
+          <span class="dot" aria-hidden="true"></span>
+          Open source · Apache-2.0 · Self-hosted
+        </p>
+        <h1>
+          The security layer for<br>
+          <span class="gradient-text">your LLM traffic</span>
+        </h1>
+        <p class="hero-lead">
+          <strong>OryaSecurity</strong> is an inline security proxy between your AI app and any
+          OpenAI-compatible provider. It inspects prompts <em>and</em> generations in both directions,
+          blocks PII leaks, secrets and prompt-injection attacks — and gives SecOps a full audit trail.
+        </p>
+
+        <div class="hero-cta">
+          <a class="btn btn-primary btn-lg" href="https://github.com/Reider85/OryaSecurity" data-star-link>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/>
+            </svg>
+            <span>Star OryaSecurity on GitHub</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="#quick-start">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m8 7 5 5-5 5M13 17h4"/>
+            </svg>
+            Quick Start
+          </a>
+        </div>
+
+        <ul class="hero-stats" aria-label="Repository statistics">
+          <li>
+            <span class="stat-value" data-stars>—</span>
+            <span class="stat-label">Stars</span>
+          </li>
+          <li>
+            <span class="stat-value" data-forks>—</span>
+            <span class="stat-label">Forks</span>
+          </li>
+          <li>
+            <span class="stat-value" data-issues>—</span>
+            <span class="stat-label">Open issues</span>
+          </li>
+          <li>
+            <span class="stat-value">3 ms</span>
+            <span class="stat-label">Typical scan (p50)</span>
+          </li>
+        </ul>
+
+        <div class="drop-in card">
+          <div class="drop-in-text">
+            <p class="drop-in-label">One line to protect your app</p>
+            <p class="drop-in-note">Point your existing OpenAI client at the proxy — nothing else changes.</p>
+          </div>
+          <div class="code-block code-inline">
+            <pre><code>client = OpenAI(
+    base_url="http://localhost:8000/v1",
+    api_key="your-scanner-key",
+)</code></pre>
+            <button class="copy-btn" type="button" data-copy aria-label="Copy code">
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <rect x="9" y="9" width="11" height="11" rx="2"/>
+                <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+              </svg>
+              <span>Copy</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="demo">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">30-second demo</p>
+          <h2>See it catch a leak in real time</h2>
+          <p class="section-lead">
+            OryaSecurity scans prompts for SSNs, prompt injection, emails and benign traffic —
+            with verdicts, reasons and latency in the dashboard.
+          </p>
+        </div>
+        <figure class="demo-frame">
+          <div class="demo-chrome" aria-hidden="true">
+            <span></span><span></span><span></span>
+          </div>
+          <img src="assets/demo.gif" width="960" height="600" loading="lazy"
+               alt="OryaSecurity demo: scanning prompts for SSN, prompt injection, email and benign traffic">
+        </figure>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="features">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Why OryaSecurity</p>
+          <h2>Inline defence-in-depth for LLM apps</h2>
+          <p class="section-lead">
+            Everything you need to ship AI features without leaking data or letting users hijack the model —
+            all in one self-hosted stack.
+          </p>
+        </div>
+
+        <div class="features-grid">
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+              </svg>
+            </div>
+            <h3>PII &amp; secrets</h3>
+            <p>SSN, passports, emails, AWS keys, JWT, credit cards (Luhn). 29 editable YAML rules with hot reload.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3 4.5 6v5.5c0 4.4 3 8.3 7.5 10 4.5-1.7 7.5-5.6 7.5-10V6L12 3Z"/>
+                <path d="m9 12 2 2 4-4.5"/>
+              </svg>
+            </div>
+            <h3>Prompt injection &amp; jailbreaks</h3>
+            <p>Regex + DeBERTa-v3 classifier + vector similarity search over 10K known attacks.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M3 7c3 0 3 10 6 10s3-10 6-10 3 10 6 10"/>
+              </svg>
+            </div>
+            <h3>Streaming-safe</h3>
+            <p>Inspects SSE responses chunk-by-chunk and terminates the stream the moment a violation appears.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M13 2 4 14h6l-1 8 9-12h-6l1-8Z"/>
+              </svg>
+            </div>
+            <h3>Fast by design</h3>
+            <p>Two-tier pipeline: cache + rules in under 1 ms, deep ML path p99 under 50 ms.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 4h14v16H5z"/><path d="M9 8h6M9 12h6M9 16h4"/>
+              </svg>
+            </div>
+            <h3>Auditable</h3>
+            <p>Every decision is stored in PostgreSQL with PII redacted, policy version and ML explainability.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8l-5-5Z"/>
+                <path d="M14 3v5h5M9 13h6M9 17h4"/>
+              </svg>
+            </div>
+            <h3>Policy-as-code</h3>
+            <p>OPA + Rego, OWASP LLM Top 10 mapping, cosign-signed bundles and per-tenant presets.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="4" y="10" width="16" height="10" rx="2"/>
+                <path d="M8 10V7a4 4 0 0 1 8 0v3M12 14v2"/>
+              </svg>
+            </div>
+            <h3>Reversible redaction</h3>
+            <p>HashiCorp Vault tokenizes PII and can detokenize it when the model echoes it back.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="4" width="18" height="14" rx="2"/>
+                <path d="M8 21h8M12 18v3M7 9h4M7 13h7"/>
+              </svg>
+            </div>
+            <h3>SecOps dashboard</h3>
+            <p>Live metrics, audit log, YAML rule editor, latency breakdowns, cache and config management.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 18V9M9 18V5M14 18v-7M19 18V8"/>
+              </svg>
+            </div>
+            <h3>Observable</h3>
+            <p>OpenTelemetry traces (Jaeger), Prometheus metrics, Loki logs, Grafana dashboards and alerts.</p>
+          </article>
+
+          <article class="feature card">
+            <div class="feature-icon" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3v4M12 17v4M3 12h4M17 12h4"/>
+                <circle cx="12" cy="12" r="4"/>
+              </svg>
+            </div>
+            <h3>Resilient</h3>
+            <p>Per-upstream circuit breakers degrade to rules-only scanning instead of failing your AI app.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="quick-start">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Quick Start</p>
+          <h2>From clone to protected in two minutes</h2>
+          <p class="section-lead">
+            Run the full stack with Docker Compose, then scan your first prompt.
+            Dashboard at <code>localhost:3000</code>, API docs at <code>localhost:8000/docs</code>.
+          </p>
+        </div>
+
+        <div class="quickstart-grid">
+          <div class="code-block card">
+            <div class="code-head">
+              <span class="code-title">1. Run the stack</span>
+              <button class="copy-btn" type="button" data-copy aria-label="Copy run commands">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre><code><span class="c-comment"># clone &amp; configure</span>
+git clone https://github.com/Reider85/OryaSecurity.git
+cd OryaSecurity
+cp .env.example .env   <span class="c-comment"># set LLM_API_KEY, API_KEY_DEFAULT, JWT_SECRET</span>
+
+<span class="c-comment"># start the stack (API + UI + observability)</span>
+docker compose --profile ui up -d</code></pre>
+          </div>
+
+          <div class="code-block card">
+            <div class="code-head">
+              <span class="code-title">2. Scan a prompt</span>
+              <button class="copy-btn" type="button" data-copy aria-label="Copy scan command">
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <rect x="9" y="9" width="11" height="11" rx="2"/>
+                  <path d="M5 15V6a2 2 0 0 1 2-2h9"/>
+                </svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <pre><code>curl -X POST http://localhost:8000/scan \
+  -H "Authorization: Bearer $API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"prompt": "My SSN is 123-45-6789"}'
+
+<span class="c-comment"># → {"verdict":"block","reason":"PII: US SSN", ...}</span></code></pre>
+          </div>
+        </div>
+
+        <p class="quickstart-note">
+          Need the full config reference? Read
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/README.md" target="_blank" rel="noopener">README.md</a>,
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/ENV.md" target="_blank" rel="noopener">ENV.md</a> and
+          <a href="https://github.com/Reider85/OryaSecurity/tree/main/docs" target="_blank" rel="noopener">docs/</a>.
+        </p>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="star-history">
+      <div class="container">
+        <div class="section-head">
+          <p class="section-kicker">Community</p>
+          <h2>Star History</h2>
+          <p class="section-lead">Open-source security for LLM apps grows with every star.</p>
+        </div>
+        <div class="star-history card">
+          <picture>
+            <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=Reider85/OryaSecurity&type=Date&theme=dark">
+            <source media="(prefers-color-scheme: light)" srcset="https://api.star-history.com/svg?repos=Reider85/OryaSecurity&type=Date">
+            <img src="https://api.star-history.com/svg?repos=Reider85/OryaSecurity&type=Date"
+                 alt="Star history chart for Reider85/OryaSecurity" loading="lazy" width="960" height="480">
+          </picture>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-band">
+      <div class="container cta-inner">
+        <div>
+          <h2>Ship LLM features without leaking data</h2>
+          <p>If OryaSecurity helps you build safely, give the repo a star — it helps other developers find it.</p>
+        </div>
+        <div class="cta-actions">
+          <a class="btn btn-primary btn-lg" href="https://github.com/Reider85/OryaSecurity" data-star-link>
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true">
+              <path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5L12 17.4l-5.8 3.1 1.1-6.5L2.6 9.4l6.5-.9L12 2.6Z"/>
+            </svg>
+            <span>Star on GitHub</span>
+            <span class="star-pill" data-stars aria-hidden="true">—</span>
+          </a>
+          <a class="btn btn-ghost btn-lg" href="https://github.com/Reider85/OryaSecurity/fork" target="_blank" rel="noopener">Fork the repo</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <span class="brand">
+          <span class="brand-mark" aria-hidden="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2.5 4.5 5.5v5.7c0 4.6 3.1 8.6 7.5 10.3 4.4-1.7 7.5-5.7 7.5-10.3V5.5L12 2.5Z"/>
+              <path d="m9 12 2 2 4-4.5"/>
+            </svg>
+          </span>
+          <span>OryaSecurity</span>
+        </span>
+        <p>Engineering AI you can trust. Licensed under Apache-2.0.</p>
+      </div>
+      <nav class="footer-links" aria-label="Footer">
+        <div>
+          <h4>Project</h4>
+          <a href="https://github.com/Reider85/OryaSecurity" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://github.com/Reider85/OryaSecurity/releases" target="_blank" rel="noopener">Releases</a>
+          <a href="https://github.com/Reider85/OryaSecurity/issues" target="_blank" rel="noopener">Issues</a>
+          <a href="https://github.com/Reider85/OryaSecurity/stargazers" target="_blank" rel="noopener">Stargazers</a>
+        </div>
+        <div>
+          <h4>Docs</h4>
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/README.md" target="_blank" rel="noopener">README</a>
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/ENV.md" target="_blank" rel="noopener">Environment reference</a>
+          <a href="https://github.com/Reider85/OryaSecurity/tree/main/docs" target="_blank" rel="noopener">Documentation</a>
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/analytics/ROADMAP.md" target="_blank" rel="noopener">Roadmap</a>
+        </div>
+        <div>
+          <h4>Contribute</h4>
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing</a>
+          <a href="https://github.com/Reider85/OryaSecurity/issues/new/choose" target="_blank" rel="noopener">Report a bug</a>
+          <a href="https://github.com/Reider85/OryaSecurity/fork" target="_blank" rel="noopener">Fork</a>
+          <a href="https://github.com/Reider85/OryaSecurity/blob/main/LICENSE.md" target="_blank" rel="noopener">License</a>
+        </div>
+      </nav>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span id="year">2026</span> OryaSecurity contributors.</p>
+      <p>If this project is useful, <a href="https://github.com/Reider85/OryaSecurity" data-star-link>give it a ⭐</a>.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
